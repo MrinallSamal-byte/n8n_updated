@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShramSaathi Navigator</title>
+    <meta
+      name="description"
+      content="Public India-only eligibility navigator for scholarships, government schemes, job support, document readiness, reminders, packet generation, and human review."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop backdrop-a"></div>
+    <div class="backdrop backdrop-b"></div>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">India-only public navigator</p>
+          <h1>ShramSaathi AI Eligibility Navigator</h1>
+          <p class="hero-text">
+            No login. No auth. Submit one intake, watch the automation search official
+            sources in real time, choose an opportunity, and get a packet, reminder,
+            and admin-review path.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">Official-source only</span>
+            <span class="badge">Live automation feed</span>
+            <span class="badge">Public access</span>
+          </div>
+        </div>
+        <aside class="config-card">
+          <h2>Connection</h2>
+          <label class="field">
+            <span>n8n base URL</span>
+            <input
+              id="baseUrl"
+              type="url"
+              placeholder="https://your-n8n-host.example.com"
+            />
+          </label>
+          <p class="field-help">
+            Leave this blank to use the website proxy when the server is configured
+            with `N8N_BASE_URL`. Otherwise paste the public n8n base URL here for
+            direct webhook mode.
+          </p>
+          <button id="saveBaseUrl" class="button button-secondary" type="button">
+            Save endpoint
+          </button>
+          <p id="connectionHint" class="tiny-note"></p>
+          <p id="connectionMode" class="tiny-note"></p>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="main-column">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 1</p>
+                <h2>Universal intake</h2>
+              </div>
+              <p class="panel-note">
+                The search is driven by this form. Fill as much as you can so the
+                workflow can rank relevant results and identify what is still missing.
+              </p>
+            </div>
+
+            <form id="eligibilityForm" class="stack">
+              <details class="group" open>
+                <summary>Identity and location</summary>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Applicant type</span>
+                    <select name="applicantType" required>
+                      <option value="Student">Student</option>
+                      <option value="Unorganised Worker">Unorganised Worker</option>
+                      <option value="Gig Worker">Gig Worker</option>
+                      <option value="Employee">Employee</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Wants</span>
+                    <select name="wants" required>
+                      <option value="Scholarship">Scholarship</option>
+                      <option value="Government Scheme">Government Scheme</option>
+                      <option value="Job/Career Support">Job/Career Support</option>
+                      <option value="Documents Readiness">Documents Readiness</option>
+                      <option value="Both">Both</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Full name</span>
+                    <input name="fullName" required />
+                  </label>
+                  <label class="field">
+                    <span>Mobile number</span>
+                    <input
+                      name="mobileNumber"
+                      inputmode="numeric"
+                      pattern="[0-9]{10}"
+                      maxlength="10"
+                      autocomplete="tel-national"
+                      required
+                    />
+                  </label>
+                  <label class="field">
+                    <span>State / UT</span>
+                    <select name="state" required>
+                      <option value="">Select</option>
+                      <option>Andhra Pradesh</option>
+                      <option>Arunachal Pradesh</option>
+                      <option>Assam</option>
+                      <option>Bihar</option>
+                      <option>Chhattisgarh</option>
+                      <option>Goa</option>
+                      <option>Gujarat</option>
+                      <option>Haryana</option>
+                      <option>Himachal Pradesh</option>
+                      <option>Jharkhand</option>
+                      <option>Karnataka</option>
+                      <option>Kerala</option>
+                      <option>Madhya Pradesh</option>
+                      <option>Maharashtra</option>
+                      <option>Manipur</option>
+                      <option>Meghalaya</option>
+                      <option>Mizoram</option>
+                      <option>Nagaland</option>
+                      <option>Odisha</option>
+                      <option>Punjab</option>
+                      <option>Rajasthan</option>
+                      <option>Sikkim</option>
+                      <option>Tamil Nadu</option>
+                      <option>Telangana</option>
+                      <option>Tripura</option>
+                      <option>Uttar Pradesh</option>
+                      <option>Uttarakhand</option>
+                      <option>West Bengal</option>
+                      <option>Andaman and Nicobar Islands</option>
+                      <option>Chandigarh</option>
+                      <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                      <option>Delhi</option>
+                      <option>Jammu and Kashmir</option>
+                      <option>Ladakh</option>
+                      <option>Lakshadweep</option>
+                      <option>Puducherry</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>District</span>
+                    <input name="district" required />
+                  </label>
+                  <label class="field">
+                    <span>Domicile state</span>
+                    <input name="domicileState" />
+                  </label>
+                  <label class="field">
+                    <span>Age</span>
+                    <input name="age" type="number" min="1" max="120" required />
+                  </label>
+                  <label class="field">
+                    <span>Gender</span>
+                    <select name="gender">
+                      <option value="">Select</option>
+                      <option>Male</option>
+                      <option>Female</option>
+                      <option>Other</option>
+                      <option>Prefer not to say</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Category / community</span>
+                    <select name="category">
+                      <option value="">Select</option>
+                      <option>General</option>
+                      <option>OBC</option>
+                      <option>SC</option>
+                      <option>ST</option>
+                      <option>EWS</option>
+                      <option>Minority</option>
+                      <option>Other</option>
+                      <option>Prefer not to say</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Religion / minority status</span>
+                    <select name="minorityStatus">
+                      <option value="">Select</option>
+                      <option>Non-Minority</option>
+                      <option>Muslim</option>
+                      <option>Christian</option>
+                      <option>Sikh</option>
+                      <option>Buddhist</option>
+                      <option>Jain</option>
+                      <option>Parsi</option>
+                      <option>Other</option>
+                      <option>Prefer not to say</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
+
+              <details class="group" open>
+                <summary>Income, certificates, and readiness</summary>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Annual family income</span>
+                    <input name="annualFamilyIncome" type="number" min="0" step="1" required />
+                  </label>
+                  <label class="field">
+                    <span>Monthly income</span>
+                    <input name="monthlyIncome" />
+                  </label>
+                  <label class="field">
+                    <span>Disability status</span>
+                    <select name="disabilityStatus">
+                      <option value="">Select</option>
+                      <option>No</option>
+                      <option>Yes</option>
+                      <option>Prefer not to say</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>Aadhaar available</span><select name="aadhaarAvailable" required><option>Yes</option><option>No</option><option>Applied</option></select></label>
+                  <label class="field"><span>Bank account available</span><select name="bankAccountAvailable" required><option>Yes</option><option>No</option></select></label>
+                  <label class="field"><span>Residence proof available</span><select name="residenceProofAvailable" required><option>Yes</option><option>No</option></select></label>
+                  <label class="field"><span>Domicile certificate</span><select name="domicileCertificateAvailable"><option>Yes</option><option>No</option><option>Not Applicable</option></select></label>
+                  <label class="field"><span>Income certificate</span><select name="incomeCertificateAvailable"><option>Yes</option><option>No</option><option>Not Applicable</option></select></label>
+                  <label class="field"><span>Caste certificate</span><select name="casteCertificateAvailable"><option>Yes</option><option>No</option><option>Not Applicable</option></select></label>
+                  <label class="field"><span>Disability certificate</span><select name="disabilityCertificateAvailable"><option>Yes</option><option>No</option><option>Not Applicable</option></select></label>
+                  <label class="field"><span>BPL / ration card</span><select name="bplRationCardAvailable"><option>Yes</option><option>No</option><option>Not Applicable</option></select></label>
+                  <label class="field"><span>e-Shram registered</span><select name="eshramRegistered"><option>Yes</option><option>No</option><option>Don't Know</option></select></label>
+                  <label class="field"><span>Labour card available</span><select name="labourCardAvailable"><option>Yes</option><option>No</option><option>Not Applicable</option></select></label>
+                  <label class="field"><span>DigiLocker available</span><select name="digilockerAvailable"><option>Yes</option><option>No</option></select></label>
+                  <label class="field"><span>Passport photo available</span><select name="passportPhotoAvailable"><option>Yes</option><option>No</option><option>Not Applicable</option></select></label>
+                </div>
+              </details>
+
+              <details class="group" open>
+                <summary>Education details</summary>
+                <div class="form-grid">
+                  <label class="field"><span>Education level</span><select name="educationLevel"><option value="">Select</option><option>Below 10th</option><option>10th Pass</option><option>12th Pass</option><option>Diploma</option><option>Graduate</option><option>Post-Graduate</option><option>Doctorate</option><option>Other</option></select></label>
+                  <label class="field"><span>Admission status</span><select name="admissionStatus"><option value="">Select</option><option>Not Yet Applied</option><option>Applied</option><option>Admitted</option><option>Continuing Student</option><option>Passed Out</option><option>Not Applicable</option></select></label>
+                  <label class="field"><span>Institution type</span><select name="institutionType"><option value="">Select</option><option>Government</option><option>Government-Aided</option><option>Private</option><option>ITI / Polytechnic</option><option>University</option><option>School</option><option>Training Centre</option><option>Other</option></select></label>
+                  <label class="field"><span>Institution name</span><input name="institutionName" /></label>
+                  <label class="field"><span>Course type</span><select name="courseType"><option value="">Select</option><option>School</option><option>ITI</option><option>Diploma</option><option>Undergraduate</option><option>Postgraduate</option><option>Doctoral</option><option>Skill Training</option><option>Other</option></select></label>
+                  <label class="field"><span>Current class / course</span><input name="currentClassOrCourse" /></label>
+                  <label class="field"><span>Current year / semester</span><input name="currentYearOrSemester" /></label>
+                  <label class="field"><span>Student ID / bonafide</span><select name="studentIdAvailable"><option value="">Select</option><option>Yes</option><option>No</option><option>Not Applicable</option></select></label>
+                  <label class="field"><span>Marks / percentage</span><input name="marksPercentage" /></label>
+                </div>
+              </details>
+
+              <details class="group" open>
+                <summary>Work and support details</summary>
+                <div class="form-grid">
+                  <label class="field"><span>Occupation type</span><select name="occupationType"><option value="">Select</option><option>Construction Worker</option><option>Domestic Worker</option><option>Street Vendor</option><option>Agricultural Labourer</option><option>Gig Worker</option><option>Migrant Worker</option><option>Self-Employed</option><option>Employee</option><option>Student</option><option>Other</option></select></label>
+                  <label class="field"><span>Employment type</span><select name="employmentType"><option value="">Select</option><option>Permanent</option><option>Contract</option><option>Daily Wage</option><option>Self-Employed</option><option>Part Time</option><option>Unemployed</option><option>Other</option></select></label>
+                  <label class="field"><span>Employment sector</span><input name="employmentSector" /></label>
+                  <label class="field"><span>Skills / job keywords</span><input name="skillsKeywords" /></label>
+                  <label class="field field-wide">
+                    <span>Support need details</span>
+                    <textarea
+                      name="supportNeedDetails"
+                      rows="4"
+                      placeholder="Examples: I need a hostel scholarship for ST students in Odisha, or I am a gig worker looking for worker registration and job support."
+                    ></textarea>
+                  </label>
+                </div>
+              </details>
+
+              <details class="group" open>
+                <summary>Preferences and consent</summary>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Preferred language</span>
+                    <select name="preferredLanguage" required>
+                      <option>English</option>
+                      <option>Hindi</option>
+                      <option>Odia</option>
+                      <option>Bengali</option>
+                      <option>Telugu</option>
+                      <option>Tamil</option>
+                      <option>Marathi</option>
+                      <option>Gujarati</option>
+                      <option>Punjabi</option>
+                      <option>Malayalam</option>
+                      <option>Kannada</option>
+                      <option>Urdu</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Consent to store profile and case history</span>
+                    <select name="consent" required>
+                      <option value="Yes">Yes</option>
+                      <option value="No">No</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
+
+              <div class="actions">
+                <button class="button button-primary" type="submit">
+                  Search official options
+                </button>
+                <span class="tiny-note">
+                  Submitting starts the automation and the live progress rail will begin
+                  polling immediately.
+                </span>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" id="resultsPanel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 2</p>
+                <h2>Ranked official results</h2>
+              </div>
+              <p id="resultsSummary" class="panel-note">
+                Submit the intake form to load ranked source-backed results here.
+              </p>
+            </div>
+            <div id="resultsCards" class="cards"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 3</p>
+                <h2>Select and continue</h2>
+              </div>
+              <p class="panel-note">
+                Pick a card or submit a manual selection if you already know the option
+                number or exact result name.
+              </p>
+            </div>
+            <form id="selectionForm" class="stack compact-form">
+              <div class="form-grid">
+                <label class="field">
+                  <span>Mobile number</span>
+                  <input
+                    id="selectionMobile"
+                    name="mobileNumber"
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    autocomplete="tel-national"
+                    required
+                  />
+                </label>
+                <label class="field">
+                  <span>Selection type</span>
+                  <select id="selectionType" name="selectionType" required>
+                    <option value="Option Number">Option Number</option>
+                    <option value="Exact Result Name">Exact Result Name</option>
+                  </select>
+                </label>
+                <label class="field field-wide">
+                  <span>Selection value</span>
+                  <input
+                    id="selectionValue"
+                    name="selectionValue"
+                    required
+                    placeholder="Choose a card or enter the option number / exact result name"
+                  />
+                </label>
+              </div>
+              <div class="actions">
+                <button class="button button-primary" type="submit">
+                  Save selection and build packet
+                </button>
+                <button
+                  id="requestReview"
+                  class="button button-secondary"
+                  type="button"
+                >
+                  Flag for admin review
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" id="packetPanel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Step 4</p>
+                <h2>Packet, reminder, and next steps</h2>
+              </div>
+              <p class="panel-note">
+                This section shows the packet object, document readiness summary, and
+                reminder created by the workflow.
+              </p>
+            </div>
+            <div id="packetState" class="empty-state">
+              No packet yet. Save a selection to generate one.
+            </div>
+          </section>
+        </section>
+
+        <aside class="rail">
+          <section class="panel sticky">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Live rail</p>
+                <h2>Automation in progress</h2>
+              </div>
+              <button id="refreshProgress" class="button button-secondary" type="button">
+                Refresh now
+              </button>
+            </div>
+            <div class="status-strip">
+              <span id="systemStatus" class="status-pill idle">Idle</span>
+              <span id="activeMobile" class="tiny-note">No active mobile number</span>
+            </div>
+            <p id="liveMode" class="tiny-note">Live updates: waiting for a search to start</p>
+            <div id="liveSummary" class="summary-card">
+              Waiting for a search to start.
+            </div>
+            <div id="progressFeed" class="progress-feed"></div>
+            <div class="divider"></div>
+            <div id="topResultsPreview" class="preview-box">
+              Top results will appear here while the workflow runs.
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
