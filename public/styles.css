@@ -134,6 +134,45 @@ h2 {
   line-height: 1.6;
 }
 
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hero-stat,
+.live-stat-card,
+.watch-card,
+.stage-card {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(29, 27, 24, 0.08);
+  border-radius: 18px;
+}
+
+.hero-stat {
+  padding: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.hero-stat strong {
+  font-size: 1rem;
+}
+
+.hero-stat span:last-child {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hero-stat-label,
+.live-stat-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  color: var(--saffron);
+}
+
 .hero-badges,
 .actions {
   display: flex;
@@ -386,6 +425,144 @@ h2 {
   margin-top: 8px;
 }
 
+.live-stats-grid,
+.stage-tracker,
+.live-watch-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.live-stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0 16px;
+}
+
+.live-stat-card {
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.live-stat-card strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.live-section {
+  margin-top: 16px;
+}
+
+.live-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.stage-card {
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+  border-left: 4px solid rgba(24, 49, 83, 0.14);
+}
+
+.stage-card.done {
+  border-left-color: var(--green);
+}
+
+.stage-card.running {
+  border-left-color: var(--saffron);
+}
+
+.stage-card.waiting {
+  border-left-color: rgba(24, 49, 83, 0.2);
+}
+
+.stage-card strong {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.98rem;
+}
+
+.stage-state {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(24, 49, 83, 0.08);
+  color: var(--ink);
+}
+
+.stage-card.done .stage-state {
+  background: rgba(13, 124, 102, 0.12);
+  color: var(--green);
+}
+
+.stage-card.running .stage-state {
+  background: rgba(217, 93, 57, 0.12);
+  color: var(--saffron);
+}
+
+.stage-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.watch-card {
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.watch-card strong {
+  font-size: 0.96rem;
+}
+
+.watch-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.watch-card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.watch-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 0.72rem;
+  background: rgba(13, 124, 102, 0.08);
+  color: var(--green);
+}
+
+.watch-chip.source {
+  background: rgba(24, 49, 83, 0.08);
+  color: var(--ink);
+}
+
+.watch-chip.warn {
+  background: rgba(197, 124, 10, 0.12);
+  color: #915e08;
+}
+
+.watch-chip.error {
+  background: rgba(160, 44, 31, 0.12);
+  color: #8c2118;
+}
+
 .progress-feed {
   display: grid;
   gap: 12px;
@@ -397,6 +574,18 @@ h2 {
   padding-left: 12px;
   display: grid;
   gap: 4px;
+}
+
+.progress-item.agent {
+  border-left-color: rgba(217, 93, 57, 0.45);
+}
+
+.progress-item.source {
+  border-left-color: rgba(13, 124, 102, 0.45);
+}
+
+.progress-item.event {
+  border-left-color: rgba(24, 49, 83, 0.25);
 }
 
 .progress-type {
@@ -456,6 +645,10 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
   .sticky {
     position: static;
   }
@@ -486,5 +679,13 @@ a {
   .status-strip {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .live-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .live-section-head {
+    display: grid;
   }
 }

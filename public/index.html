@@ -34,6 +34,23 @@
             <span class="badge">Live automation feed</span>
             <span class="badge">Public access</span>
           </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-label">Coverage</span>
+              <strong>India-only public services</strong>
+              <span>Scholarships, schemes, job support, readiness, reminders</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Official sources</span>
+              <strong>myScheme, e-Shram, UMANG, NCS, NSP</strong>
+              <span>Shortlists stay source-backed and link to official pages</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Live workflow memory</span>
+              <strong>Case progress stored in PostgreSQL</strong>
+              <span>Applicant state, search activity, selection, packet, and follow-up</span>
+            </div>
+          </div>
         </div>
         <aside class="config-card">
           <h2>Connection</h2>
@@ -421,8 +438,47 @@
               <span id="activeMobile" class="tiny-note">No active mobile number</span>
             </div>
             <p id="liveMode" class="tiny-note">Live updates: waiting for a search to start</p>
+            <div class="live-stats-grid">
+              <div class="live-stat-card">
+                <span class="live-stat-label">Current phase</span>
+                <strong id="currentPhase">Waiting for intake</strong>
+              </div>
+              <div class="live-stat-card">
+                <span class="live-stat-label">Agent actions</span>
+                <strong id="agentCount">0</strong>
+              </div>
+              <div class="live-stat-card">
+                <span class="live-stat-label">Source checks</span>
+                <strong id="sourceCount">0</strong>
+              </div>
+              <div class="live-stat-card">
+                <span class="live-stat-label">Last updated</span>
+                <strong id="lastUpdated">Not yet</strong>
+              </div>
+            </div>
             <div id="liveSummary" class="summary-card">
               Waiting for a search to start.
+            </div>
+            <div class="live-section">
+              <div class="live-section-head">
+                <strong>Workflow stages</strong>
+                <span class="tiny-note">Users can see each real-time step here.</span>
+              </div>
+              <div id="stageTracker" class="stage-tracker"></div>
+            </div>
+            <div class="live-section">
+              <div class="live-section-head">
+                <strong>Agents working now</strong>
+                <span class="tiny-note">Latest planner, extractor, and reasoning activity.</span>
+              </div>
+              <div id="agentWatch" class="live-watch-grid"></div>
+            </div>
+            <div class="live-section">
+              <div class="live-section-head">
+                <strong>Official sources being checked</strong>
+                <span class="tiny-note">Shows source fetch state in a small real-time UI.</span>
+              </div>
+              <div id="sourceWatch" class="live-watch-grid"></div>
             </div>
             <div id="progressFeed" class="progress-feed"></div>
             <div class="divider"></div>

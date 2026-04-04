@@ -9,6 +9,7 @@ const state = {
   latestResults: [],
   eligibilityBusy: false,
   selectionBusy: false,
+  packetReady: false,
 };
 
 const el = {
@@ -30,6 +31,13 @@ const el = {
   activeMobile: document.querySelector('#activeMobile'),
   liveSummary: document.querySelector('#liveSummary'),
   liveMode: document.querySelector('#liveMode'),
+  currentPhase: document.querySelector('#currentPhase'),
+  agentCount: document.querySelector('#agentCount'),
+  sourceCount: document.querySelector('#sourceCount'),
+  lastUpdated: document.querySelector('#lastUpdated'),
+  stageTracker: document.querySelector('#stageTracker'),
+  agentWatch: document.querySelector('#agentWatch'),
+  sourceWatch: document.querySelector('#sourceWatch'),
   progressFeed: document.querySelector('#progressFeed'),
   topResultsPreview: document.querySelector('#topResultsPreview'),
 };
@@ -69,6 +77,47 @@ function formatWindow(result) {
     return `${result.application_start_date || 'Check source'} -> ${result.application_end_date || 'Check source'}`;
   }
   return 'Check the official page for the current cycle';
+}
+
+function formatClock(date = new Date()) {
+  return new Intl.DateTimeFormat('en-IN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).format(date);
+}
+
+function truncateText(value, maxLength = 140) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
+}
+
+function uniqueLatestRows(rows, rowType) {
+  const sourceRows = rows.filter((row) => row.row_type === rowType);
+  const seen = new Set();
+  const items = [];
+
+  for (const row of sourceRows) {
+    const key = `${row.title || ''}|${row.details || ''}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push(row);
+    if (items.length >= 4) break;
+  }
+
+  return items;
+}
+
+function getWatchChipClass(text) {
+  const value = String(text || '').toLowerCase();
+  if (value.includes('failed') || value.includes('error') || value.includes('http_')) return 'error';
+  if (value.includes('fallback') || value.includes('warn') || value.includes('no_targets')) return 'warn';
+  return '';
+}
+
+function renderIdleWatch(target, message) {
+  target.innerHTML = `<div class="watch-card"><strong>Waiting</strong><p>${escapeHtml(message)}</p></div>`;
 }
 
 function setStatus(label, mode) {
@@ -277,6 +326,7 @@ function renderResults(results, message, needsRefinement) {
 }
 
 function renderSimplePacket(message) {
+  state.packetReady = false;
   el.packetState.innerHTML = `
     <div class="packet-box">
       <h3 class="packet-title">Workflow response</h3>
@@ -287,10 +337,12 @@ function renderSimplePacket(message) {
 
 function renderPacket(data) {
   if (!data.result_name && !data.packet_json) {
+    state.packetReady = false;
     renderSimplePacket(data.response_message || 'No saved selection packet was returned yet.');
     return;
   }
 
+  state.packetReady = true;
   const packet = safeJsonParse(data.packet_json, data.packet_json || {}) || {};
   const lists = (items) =>
     asArray(items).length
@@ -339,19 +391,162 @@ function renderPacket(data) {
   `;
 }
 
+function deriveStageItems(rows, results, latestStatus) {
+  const agentRows = rows.filter((row) => row.row_type === 'agent');
+  const sourceRows = rows.filter((row) => row.row_type === 'source');
+  const eventRows = rows.filter((row) => row.row_type === 'event');
+  const hasIntake = Boolean(state.activeMobile);
+  const hasPlanner = agentRows.length > 0;
+  const hasSources = sourceRows.length > 0;
+  const hasRanking = results.length > 0;
+  const hasPacket = state.packetReady || ['packet', 'selection', 'reminder', 'shortlisted'].some((token) => latestStatus.includes(token));
+
+  const items = [
+    {
+      label: 'Intake accepted',
+      done: hasIntake,
+      note: hasIntake ? `Tracking mobile ${state.activeMobile}.` : 'Waiting for a user intake submission.',
+    },
+    {
+      label: 'Planner agents',
+      done: hasPlanner,
+      note: hasPlanner ? truncateText(agentRows[0].title || agentRows[0].details || 'Planner activity recorded.') : 'The planner decides what to search and how to rank it.',
+    },
+    {
+      label: 'Official source search',
+      done: hasSources,
+      note: hasSources ? truncateText(sourceRows[0].title || sourceRows[0].details || 'Source activity recorded.') : 'myScheme, e-Shram, UMANG, NCS, and scholarship sources will appear here.',
+    },
+    {
+      label: 'Ranking and shortlist',
+      done: hasRanking,
+      note: hasRanking ? `${results.length} ranked result${results.length > 1 ? 's are' : ' is'} visible for the user.` : 'The shortlist appears after official-source evidence is collected.',
+    },
+    {
+      label: 'Packet and follow-up',
+      done: hasPacket,
+      note: hasPacket ? 'Checklist, packet, and reminder are ready after selection.' : 'After the user chooses an option, the app builds packet, reminder, and review paths.',
+    },
+  ];
+
+  let runningAssigned = false;
+  return items.map((item, index) => {
+    let status = 'waiting';
+    if (item.done) {
+      status = 'done';
+    } else if (!runningAssigned && hasIntake && (index === 0 || items.slice(0, index).every((prev) => prev.done))) {
+      status = 'running';
+      runningAssigned = true;
+    }
+    return { ...item, status, eventRows };
+  });
+}
+
+function renderStageTracker(rows, results, latestStatus) {
+  const items = deriveStageItems(rows, results, latestStatus);
+  const runningStage = items.find((item) => item.status === 'running');
+  const completedStage = items.filter((item) => item.status === 'done').slice(-1)[0];
+  el.currentPhase.textContent = runningStage
+    ? runningStage.label
+    : completedStage
+      ? completedStage.label
+      : 'Waiting for intake';
+
+  el.stageTracker.innerHTML = items
+    .map((item) => `
+      <div class="stage-card ${escapeHtml(item.status)}">
+        <strong>
+          <span>${escapeHtml(item.label)}</span>
+          <span class="stage-state">${escapeHtml(item.status)}</span>
+        </strong>
+        <p>${escapeHtml(item.note)}</p>
+      </div>
+    `)
+    .join('');
+}
+
+function renderAgentWatch(rows) {
+  const items = uniqueLatestRows(rows, 'agent');
+  if (!items.length) {
+    renderIdleWatch(el.agentWatch, 'Planner, extractor, and matching agents will show up here while the search is running.');
+    return;
+  }
+
+  el.agentWatch.innerHTML = items
+    .map((row) => `
+      <div class="watch-card">
+        <div class="watch-card-meta">
+          <span class="watch-chip">agent</span>
+        </div>
+        <strong>${escapeHtml(row.title || 'Agent activity')}</strong>
+        <p>${escapeHtml(truncateText(row.details || 'Working on the current eligibility search.', 180))}</p>
+      </div>
+    `)
+    .join('');
+}
+
+function renderSourceWatch(rows) {
+  const items = uniqueLatestRows(rows, 'source');
+  if (!items.length) {
+    renderIdleWatch(el.sourceWatch, 'Official source fetches will appear here with their current state.');
+    return;
+  }
+
+  el.sourceWatch.innerHTML = items
+    .map((row) => {
+      const chipClass = getWatchChipClass(row.title || '');
+      const link = row.source_url
+        ? `<a class="tiny-note" href="${escapeHtml(row.source_url)}" target="_blank" rel="noreferrer">Open source</a>`
+        : '';
+      return `
+        <div class="watch-card">
+          <div class="watch-card-meta">
+            <span class="watch-chip source ${escapeHtml(chipClass)}">${escapeHtml(row.row_type || 'source')}</span>
+          </div>
+          <strong>${escapeHtml(row.title || 'Official source')}</strong>
+          <p>${escapeHtml(truncateText(row.details || 'No extra fetch detail recorded.', 180))}</p>
+          ${link}
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function renderLiveStats(rows, results) {
+  el.agentCount.textContent = String(rows.filter((row) => row.row_type === 'agent').length);
+  el.sourceCount.textContent = String(rows.filter((row) => row.row_type === 'source').length);
+  el.lastUpdated.textContent = rows.length || results.length || state.activeMobile ? formatClock() : 'Not yet';
+
+  if (!results.length && !rows.length && !state.activeMobile) {
+    el.currentPhase.textContent = 'Waiting for intake';
+  }
+}
+
+function renderLiveExperience(data, rows, results, latestStatus) {
+  renderLiveStats(rows, results);
+  renderStageTracker(rows, results, latestStatus);
+  renderAgentWatch(rows);
+  renderSourceWatch(rows);
+}
+
+function renderIdleRealtime() {
+  renderLiveExperience({}, [], [], '');
+}
+
 function renderProgress(data) {
   const rows = asArray(data.progress_rows);
   const results = asArray(data.top_results);
   const latestStatus = (data.latest_status || '').toLowerCase();
 
   el.liveSummary.textContent = data.latest_search_summary || data.response_message || 'Waiting for workflow activity.';
+  renderLiveExperience(data, rows, results, latestStatus);
   el.progressFeed.innerHTML = rows.length
     ? rows.slice(0, 12).map((row) => {
         const sourceLink = row.source_url
           ? `<a class="tiny-note" href="${escapeHtml(row.source_url)}" target="_blank" rel="noreferrer">Open source</a>`
           : '';
         return `
-          <div class="progress-item">
+          <div class="progress-item ${escapeHtml(row.row_type || 'event')}">
             <span class="progress-type">${escapeHtml(row.row_type || 'event')}</span>
             <strong>${escapeHtml(row.title || '')}</strong>
             <span>${escapeHtml(row.details || '')}</span>
@@ -401,6 +596,7 @@ function startProgressTracking(mobile) {
   state.activeMobile = normalizedMobile;
   el.activeMobile.textContent = normalizedMobile ? `Tracking: ${normalizedMobile}` : 'No active mobile number';
   closeProgressTracking();
+  renderLiveExperience({}, [], [], '');
 
   if (!normalizedMobile) return;
 
@@ -509,6 +705,7 @@ el.eligibilityForm.addEventListener('submit', async (event) => {
   }
 
   state.eligibilityBusy = true;
+  state.packetReady = false;
   setButtonBusy(submitButton, true, 'Searching official sources...');
   startProgressTracking(payload.mobileNumber);
   el.selectionMobile.value = payload.mobileNumber || '';
@@ -606,6 +803,7 @@ el.refreshProgress.addEventListener('click', fetchProgressOnce);
 async function init() {
   await loadRuntimeConfig();
   loadBaseUrl();
+  renderIdleRealtime();
   renderResults([], 'Submit the intake form to load ranked source-backed results here.');
   renderSimplePacket('No packet yet. Save a selection to generate one.');
 }
