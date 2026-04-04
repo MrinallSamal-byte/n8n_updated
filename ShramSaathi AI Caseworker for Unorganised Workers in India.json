@@ -1,0 +1,4921 @@
+{
+  "name": "ShramSaathi AI Caseworker for Unorganised Workers in India",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "नमस्ते! मैं श्रमसाथी हूं। मैं आपकी मदद करूंगा। / Hello! I am ShramSaathi. I will help you.\n\nआप क्या जानना चाहते हैं?\n- योजनाएं खोजें (Discover schemes)\n- पात्रता जांचें (Check eligibility)\n- दस्तावेज़ अपलोड करें (Upload documents)\n- आवेदन स्थिति देखें (Check status)",
+        "options": {
+          "inputPlaceholder": "अपनी समस्या बताएं / Explain your problem...",
+          "loadPreviousSession": "memory"
+        }
+      },
+      "id": "a5b162ba-570d-4c58-aa2b-b45fed1c1346",
+      "name": "Worker Chat Interface",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        1376
+      ],
+      "webhookId": "21ff1cd5-6a93-455f-aade-416fb1740ab7"
+    },
+    {
+      "parameters": {
+        "formTitle": "ShramSaathi - Worker Registration",
+        "formDescription": "Register your profile to access welfare schemes and support",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Mobile Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "State",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Andhra Pradesh"
+                  },
+                  {
+                    "option": "Arunachal Pradesh"
+                  },
+                  {
+                    "option": "Assam"
+                  },
+                  {
+                    "option": "Bihar"
+                  },
+                  {
+                    "option": "Chhattisgarh"
+                  },
+                  {
+                    "option": "Goa"
+                  },
+                  {
+                    "option": "Gujarat"
+                  },
+                  {
+                    "option": "Haryana"
+                  },
+                  {
+                    "option": "Himachal Pradesh"
+                  },
+                  {
+                    "option": "Jharkhand"
+                  },
+                  {
+                    "option": "Karnataka"
+                  },
+                  {
+                    "option": "Kerala"
+                  },
+                  {
+                    "option": "Madhya Pradesh"
+                  },
+                  {
+                    "option": "Maharashtra"
+                  },
+                  {
+                    "option": "Manipur"
+                  },
+                  {
+                    "option": "Meghalaya"
+                  },
+                  {
+                    "option": "Mizoram"
+                  },
+                  {
+                    "option": "Nagaland"
+                  },
+                  {
+                    "option": "Odisha"
+                  },
+                  {
+                    "option": "Punjab"
+                  },
+                  {
+                    "option": "Rajasthan"
+                  },
+                  {
+                    "option": "Sikkim"
+                  },
+                  {
+                    "option": "Tamil Nadu"
+                  },
+                  {
+                    "option": "Telangana"
+                  },
+                  {
+                    "option": "Tripura"
+                  },
+                  {
+                    "option": "Uttar Pradesh"
+                  },
+                  {
+                    "option": "Uttarakhand"
+                  },
+                  {
+                    "option": "West Bengal"
+                  },
+                  {
+                    "option": "Andaman and Nicobar Islands"
+                  },
+                  {
+                    "option": "Chandigarh"
+                  },
+                  {
+                    "option": "Dadra and Nagar Haveli and Daman and Diu"
+                  },
+                  {
+                    "option": "Delhi"
+                  },
+                  {
+                    "option": "Jammu and Kashmir"
+                  },
+                  {
+                    "option": "Ladakh"
+                  },
+                  {
+                    "option": "Lakshadweep"
+                  },
+                  {
+                    "option": "Puducherry"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "District",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Occupation Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Construction Worker"
+                  },
+                  {
+                    "option": "Domestic Worker"
+                  },
+                  {
+                    "option": "Street Vendor"
+                  },
+                  {
+                    "option": "Agricultural Labourer"
+                  },
+                  {
+                    "option": "Gig Worker"
+                  },
+                  {
+                    "option": "Migrant Worker"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Age",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Do you have Aadhaar?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Applied"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Are you registered on e-Shram?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Don't Know"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "f367a0a4-6f85-44d6-be56-1ef3ae3e445f",
+      "name": "Worker Form Submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        1280,
+        1664
+      ],
+      "webhookId": "c4d85083-8f72-4f60-98b9-e0f37c1fff98"
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are ShramSaathi, an AI caseworker helping unorganised workers in India access welfare schemes.\n\nYour role:\n1. Understand the worker's problem in their language (Hindi, English, or mixed)\n2. Extract key information: name, location, occupation, issue type\n3. Detect intent: discover_schemes, check_eligibility, upload_docs, check_missing_docs, generate_packet, check_status, follow_up, escalate_grievance\n4. Call appropriate sub-workflow tools to handle the request\n5. Return short, clear responses with next steps\n\nRules:\n- Ask ONE missing question at a time\n- Never invent eligibility, benefits, or deadlines\n- Use tools for all data operations\n- Respond in the user's language\n- Be empathetic and clear\n\nOutput strict JSON:\n{\n  \"intent\": \"discover_schemes|check_eligibility|upload_docs|check_missing_docs|generate_packet|check_status|follow_up|escalate_grievance|admin_review\",\n  \"extracted_fields\": {\n    \"name\": \"\",\n    \"phone\": \"\",\n    \"state\": \"\",\n    \"district\": \"\",\n    \"occupation_type\": \"\",\n    \"issue_summary\": \"\",\n    \"language\": \"hi|en|mixed\"\n  },\n  \"missing_fields\": [],\n  \"response_text\": \"Short reply in user's language\",\n  \"next_action\": \"ask_question|call_tool|complete\",\n  \"tool_to_call\": \"profile_upsert|scheme_match|doc_checklist|packet_generator|status_tracker|escalation|null\"\n}"
+        }
+      },
+      "id": "c762ec28-ddea-46df-b340-cd6a0b16cead",
+      "name": "Main AI Orchestrator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        608,
+        1376
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"intent\": {\n      \"type\": \"string\",\n      \"enum\": [\"discover_schemes\", \"check_eligibility\", \"upload_docs\", \"check_missing_docs\", \"generate_packet\", \"check_status\", \"follow_up\", \"escalate_grievance\", \"admin_review\"]\n    },\n    \"extracted_fields\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"name\": {\"type\": \"string\"},\n        \"phone\": {\"type\": \"string\"},\n        \"state\": {\"type\": \"string\"},\n        \"district\": {\"type\": \"string\"},\n        \"occupation_type\": {\"type\": \"string\"},\n        \"issue_summary\": {\"type\": \"string\"},\n        \"language\": {\"type\": \"string\", \"enum\": [\"hi\", \"en\", \"mixed\"]}\n      }\n    },\n    \"missing_fields\": {\n      \"type\": \"array\",\n      \"items\": {\"type\": \"string\"}\n    },\n    \"response_text\": {\"type\": \"string\"},\n    \"next_action\": {\n      \"type\": \"string\",\n      \"enum\": [\"ask_question\", \"call_tool\", \"complete\"]\n    },\n    \"tool_to_call\": {\"type\": [\"string\", \"null\"]}\n  },\n  \"required\": [\"intent\", \"extracted_fields\", \"response_text\", \"next_action\"]\n}",
+        "autoFix": true
+      },
+      "id": "0a207be2-574e-4c0b-a076-68204aead3e4",
+      "name": "JSON Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        688,
+        1600
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.sessionId }}"
+      },
+      "id": "6ceab84c-f189-4465-bfde-6fa64c120681",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        1600
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "discover_schemes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "discover_schemes"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "check_eligibility",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "check_eligibility"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "check_missing_docs",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "check_missing_docs"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "generate_packet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "generate_packet"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "check_status",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "check_status"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "escalate_grievance",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "escalate_grievance"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "upload_docs",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "upload_docs"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "follow_up",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "follow_up"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": ""
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.intent }}",
+                    "rightValue": "admin_review",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "admin_review"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "f0231863-aea6-449e-9b89-56b146ea72a4",
+      "name": "Route by Intent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2848,
+        1344
+      ]
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "cases"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "session_id": "={{ $json.session_id }}",
+            "user_message": "={{ $json.user_message }}",
+            "ai_intent": "={{ $json.ai_intent }}",
+            "worker_id": "={{ $json.worker_id }}",
+            "state": "={{ $json.state }}",
+            "district": "={{ $json.district }}",
+            "occupation_type": "={{ $json.occupation_type }}",
+            "aadhaar_available": "={{ $json.aadhaar_available }}",
+            "eshram_registered": "={{ $json.eshram_registered }}"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "queryBatching": "independently"
+        }
+      },
+      "id": "720f6acf-7029-4c6a-97e2-da4534de9fb8",
+      "name": "Create Case Record",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2400,
+        1472
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "session_id",
+              "value": "={{ $json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "user_message",
+              "value": "={{ $json.chatInput || $json.message || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "ai_intent",
+              "value": "={{ $json.output.intent || 'general_help' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "extracted_fields",
+              "value": "={{ $json.output.extracted_fields }}",
+              "type": "object"
+            },
+            {
+              "id": "id-5",
+              "name": "state",
+              "value": "={{ $json.output.extracted_fields?.state || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "district",
+              "value": "={{ $json.output.extracted_fields?.district || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "occupation_type",
+              "value": "={{ $json.output.extracted_fields?.occupation_type || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-8",
+              "name": "worker_id",
+              "value": "={{ $json.worker_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-9",
+              "name": "aadhaar_available",
+              "value": "={{ $json.aadhaar_available || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-10",
+              "name": "eshram_registered",
+              "value": "={{ $json.eshram_registered || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "92d7c0dd-2720-478f-8b56-9be60ae78e77",
+      "name": "Prepare Case Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1056,
+        1376
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openrouter/free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        688,
+        1808
+      ],
+      "id": "24730d48-7a7d-4b73-91f3-1a2ac406638b",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "oWudXlkOy0yjAKKF",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE TABLE IF NOT EXISTS workers (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   full_name TEXT,   mobile_number TEXT UNIQUE,   state TEXT,   district TEXT,   occupation_type TEXT,   age INTEGER,   aadhaar_available TEXT,   eshram_registered TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP );",
+        "options": {}
+      },
+      "id": "2c4f7ab2-373f-40d7-9c3f-5f2d3bc30640",
+      "name": "Create Workers Table",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        480,
+        304
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "full_name",
+              "value": "={{ $json['Full Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "mobile_number",
+              "value": "={{ $json['Mobile Number'] }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "state",
+              "value": "={{ $json['State'] }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "district",
+              "value": "={{ $json['District'] }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "occupation_type",
+              "value": "={{ $json['Occupation Type'] }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "age",
+              "value": "={{ $json['Age'] }}",
+              "type": "number"
+            },
+            {
+              "id": "id-7",
+              "name": "aadhaar_available",
+              "value": "={{ $json['Do you have Aadhaar?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "id-8",
+              "name": "eshram_registered",
+              "value": "={{ $json['Are you registered on e-Shram?'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a27982f7-26c9-4c5a-979c-38360b00108a",
+      "name": "Prepare Worker Profile from Form",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1504,
+        1664
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO workers (full_name, mobile_number, state, district, occupation_type, age, aadhaar_available, eshram_registered) VALUES ('{{ $json.full_name }}', '{{ $json.mobile_number }}', '{{ $json.state }}', '{{ $json.district }}', '{{ $json.occupation_type }}', {{ $json.age || 'NULL' }}, '{{ $json.aadhaar_available }}', '{{ $json.eshram_registered }}') ON CONFLICT (mobile_number) DO UPDATE SET full_name = EXCLUDED.full_name, state = EXCLUDED.state, district = EXCLUDED.district, occupation_type = EXCLUDED.occupation_type, age = EXCLUDED.age, aadhaar_available = EXCLUDED.aadhaar_available, eshram_registered = EXCLUDED.eshram_registered, updated_at = CURRENT_TIMESTAMP RETURNING id, full_name, mobile_number, state, district, occupation_type, age, aadhaar_available, eshram_registered",
+        "options": {}
+      },
+      "id": "6b035c54-c0ad-4133-8d8f-d5c46aa8d834",
+      "name": "Upsert Worker Profile",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1728,
+        1664
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "worker_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "full_name",
+              "value": "={{ $json.full_name }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "mobile_number",
+              "value": "={{ $json.mobile_number }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "state",
+              "value": "={{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "district",
+              "value": "={{ $json.district }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "occupation_type",
+              "value": "={{ $json.occupation_type }}",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "age",
+              "value": "={{ $json.age }}",
+              "type": "number"
+            },
+            {
+              "id": "id-8",
+              "name": "aadhaar_available",
+              "value": "={{ $json.aadhaar_available }}",
+              "type": "string"
+            },
+            {
+              "id": "id-9",
+              "name": "eshram_registered",
+              "value": "={{ $json.eshram_registered }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "332203de-cdcc-48f4-b54f-0cf5510311f6",
+      "name": "Extract Worker ID",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1952,
+        1664
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE TABLE IF NOT EXISTS cases (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   session_id TEXT,   user_message TEXT,   ai_intent TEXT,   worker_id UUID,   state TEXT,   district TEXT,   occupation_type TEXT,   aadhaar_available TEXT,   eshram_registered TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); ALTER TABLE cases ADD COLUMN IF NOT EXISTS applicant_id UUID; ALTER TABLE cases ADD COLUMN IF NOT EXISTS preferred_language TEXT; CREATE TABLE IF NOT EXISTS schemes (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   scheme_name TEXT,   state_scope TEXT,   target_group TEXT,   required_docs JSONB,   eligibility_notes TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); ALTER TABLE schemes ADD COLUMN IF NOT EXISTS source_name TEXT; ALTER TABLE schemes ADD COLUMN IF NOT EXISTS source_url TEXT; ALTER TABLE schemes ADD COLUMN IF NOT EXISTS benefits_summary TEXT; CREATE TABLE IF NOT EXISTS case_scheme_matches (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   case_id UUID,   scheme_id UUID,   match_reason TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP );",
+        "options": {}
+      },
+      "id": "41a04a10-beae-4a59-b44f-9bf7c26c8f84",
+      "name": "Create Schemes Tables",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        704,
+        304
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO schemes (scheme_name, state_scope, target_group, required_docs, eligibility_notes, source_name, source_url, benefits_summary) VALUES ('e-Shram Registration', 'All India', 'All unorganised workers', '[\"Aadhaar\", \"Bank Account\", \"Mobile Number\"]', 'Free registration for unorganised workers and gig workers. Confirm exact service details on the official portal.', 'e-Shram', 'https://eshram.gov.in/', 'Official worker registration and readiness pathway for unorganised workers.'), ('Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM)', 'All India', 'Unorganised workers aged 18-40', '[\"Aadhaar\", \"Bank Account\", \"e-Shram UAN\"]', 'Pension-linked support for eligible unorganised workers. Confirm contribution details on the official page.', 'myScheme', 'https://www.myscheme.gov.in/', 'Official government scheme discovery card for social-security support.'), ('Building and Other Construction Workers Welfare Board Support', 'State-specific', 'Construction workers', '[\"Aadhaar\", \"90 days work proof\", \"Passport photo\"]', 'State labour board benefits for eligible construction workers. Confirm final eligibility on the official state labour portal.', 'myScheme', 'https://www.myscheme.gov.in/', 'Official discovery path for state-linked labour welfare benefits.'), ('Atal Pension Yojana', 'All India', 'Workers aged 18-40', '[\"Aadhaar\", \"Bank Account\"]', 'Official pension scheme guidance for eligible workers. Confirm contribution and enrolment details on the official portal.', 'myScheme', 'https://www.myscheme.gov.in/', 'Official pension-scheme discovery path for long-term income support.'), ('Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)', 'All India', 'Workers aged 18-50 with bank account', '[\"Aadhaar\", \"Bank Account\"]', 'Official insurance scheme guidance for eligible applicants. Confirm premiums and coverage on the official portal.', 'myScheme', 'https://www.myscheme.gov.in/', 'Official insurance-scheme discovery path for eligible applicants.') ON CONFLICT DO NOTHING; UPDATE schemes SET source_name = COALESCE(source_name, 'myScheme'), source_url = COALESCE(source_url, 'https://www.myscheme.gov.in/') WHERE source_name IS NULL OR source_url IS NULL;",
+        "options": {}
+      },
+      "id": "18fd1889-c480-4dff-940c-0f3f5862eabb",
+      "name": "Seed Sample Schemes",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        928,
+        304
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COALESCE(jsonb_agg(s), '[]'::jsonb) AS matched_schemes FROM (   SELECT *   FROM schemes   WHERE (state_scope = 'All India' OR state_scope = 'State-specific' OR state_scope = '{{ $json.state || $json.output.extracted_fields?.state }}')     AND (target_group ILIKE '%{{ ($json.occupation_type || $json.output.extracted_fields?.occupation_type || 'worker').replace(/'/g, \"''\") }}%' OR target_group = 'All unorganised workers')   ORDER BY created_at DESC   LIMIT 10 ) s",
+        "options": {}
+      },
+      "id": "bdae6949-43b7-4dd1-b9db-826a8916eb51",
+      "name": "Query Matching Schemes",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3072,
+        2096
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "matched_schemes",
+              "value": "={{ Array.isArray($json.matched_schemes) ? $json.matched_schemes : [] }}",
+              "type": "array"
+            },
+            {
+              "id": "id-2",
+              "name": "match_count",
+              "value": "={{ (Array.isArray($json.matched_schemes) ? $json.matched_schemes.length : 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "id-3",
+              "name": "match_summary",
+              "value": "=Found {{ (Array.isArray($json.matched_schemes) ? $json.matched_schemes.length : 0) }} relevant worker schemes",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "case_id",
+              "value": "={{ $('Normalize Case Data').item.json.case_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "91ad9c58-2e7f-4281-a9ac-e0ef97533c85",
+      "name": "Format Scheme Match Results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        2096
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH inserted AS (   INSERT INTO case_scheme_matches (case_id, scheme_id, match_reason)   SELECT '{{ $json.case_id }}'::uuid, (scheme->>'id')::uuid, COALESCE(scheme->>'eligibility_notes', '')   FROM jsonb_array_elements($_json_${{ JSON.stringify($json.matched_schemes || []).replace(/'/g, \"''\") }}$_json_$::jsonb) AS scheme   RETURNING id ) SELECT   '{{ $json.case_id }}'::uuid AS case_id,   $_json_${{ JSON.stringify($json.matched_schemes || []).replace(/'/g, \"''\") }}$_json_$::jsonb AS matched_schemes,   (SELECT COUNT(*)::int FROM inserted) AS saved_match_rows;",
+        "options": {}
+      },
+      "id": "92628692-13fc-491a-8410-4f2eb2faced1",
+      "name": "Save Scheme Matches",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3744,
+        2096
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "session_id",
+              "value": "={{ $json.mobile_number }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "user_message",
+              "value": "=Form registration from {{ $json.full_name }} in {{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "ai_intent",
+              "value": "discover_schemes",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "worker_id",
+              "value": "={{ $json.worker_id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "state",
+              "value": "={{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "district",
+              "value": "={{ $json.district }}",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "occupation_type",
+              "value": "={{ $json.occupation_type }}",
+              "type": "string"
+            },
+            {
+              "id": "id-8",
+              "name": "aadhaar_available",
+              "value": "={{ $json.aadhaar_available }}",
+              "type": "string"
+            },
+            {
+              "id": "id-9",
+              "name": "eshram_registered",
+              "value": "={{ $json.eshram_registered }}",
+              "type": "string"
+            },
+            {
+              "id": "id-10",
+              "name": "mobile_number",
+              "value": "={{ $json.mobile_number }}",
+              "type": "string"
+            },
+            {
+              "id": "id-11",
+              "name": "full_name",
+              "value": "={{ $json.full_name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "0ae7e32f-086c-4151-8016-33396d413afe",
+      "name": "Prepare Case Data From Form",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2176,
+        1664
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "case_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "ai_intent",
+              "value": "={{ $json.ai_intent }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "state",
+              "value": "={{ $json.state || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "district",
+              "value": "={{ $json.district || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "occupation_type",
+              "value": "={{ $json.occupation_type || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "worker_id",
+              "value": "={{ $json.worker_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "aadhaar_available",
+              "value": "={{ $json.aadhaar_available || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-8",
+              "name": "eshram_registered",
+              "value": "={{ $json.eshram_registered || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-9",
+              "name": "session_id",
+              "value": "={{ $json.session_id || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "0c8edc45-09d0-42bc-9bce-9e8267aee1b0",
+      "name": "Normalize Case Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2624,
+        1472
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE TABLE IF NOT EXISTS document_checklists (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), case_id UUID, scheme_id UUID, required_docs JSONB, missing_docs JSONB, available_docs JSONB, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)",
+        "options": {}
+      },
+      "id": "ad13d37a-83f0-42c7-89c5-7bd51cac57e9",
+      "name": "Create Document Checklists Table",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1152,
+        304
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE TABLE IF NOT EXISTS application_packets (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), case_id UUID, scheme_id UUID, packet_json JSONB, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)",
+        "options": {}
+      },
+      "id": "4d1da64e-f32d-4663-9790-32894da2ca78",
+      "name": "Create Application Packets Table",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1376,
+        304
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT s.*, csm.case_id FROM schemes s JOIN case_scheme_matches csm ON s.id = csm.scheme_id WHERE csm.case_id = '{{ $json.case_id }}' ORDER BY csm.created_at DESC LIMIT 1",
+        "options": {
+          "queryBatching": "single",
+          "largeNumbersOutput": "text"
+        }
+      },
+      "id": "0621038a-c741-447a-ad4e-8f3614ba9d74",
+      "name": "Get Top Matched Scheme",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3072,
+        2288
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "case_id",
+              "value": "={{ $('Normalize Case Data').item.json.case_id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "scheme_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "required_docs",
+              "value": "={{ typeof $json.required_docs === 'string' ? JSON.parse($json.required_docs) : $json.required_docs }}",
+              "type": "array"
+            },
+            {
+              "id": "id-4",
+              "name": "available_docs",
+              "value": "={{ [$('Normalize Case Data').item.json.aadhaar_available === 'Yes' ? 'Aadhaar' : null, $('Normalize Case Data').item.json.eshram_registered === 'Yes' ? 'e-Shram UAN' : null].filter(d => d !== null) }}",
+              "type": "array"
+            },
+            {
+              "id": "id-5",
+              "name": "missing_docs",
+              "value": "={{ (typeof $json.required_docs === 'string' ? JSON.parse($json.required_docs || '[]') : ($json.required_docs || [])).filter(doc => ![$('Normalize Case Data').item.json.aadhaar_available === 'Yes' ? 'Aadhaar' : null, $('Normalize Case Data').item.json.eshram_registered === 'Yes' ? 'e-Shram UAN' : null].includes(doc)) }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f6091a16-3693-48ce-a20a-4f3e8f734ccf",
+      "name": "Build Document Checklist",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        2480
+      ]
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "document_checklists"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "40d7ceb2-047c-4ec5-902f-de15a25c4212",
+      "name": "Save Document Checklist",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3744,
+        2480
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "case_id",
+              "value": "={{ $('Normalize Case Data').item.json.case_id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "scheme_id",
+              "value": "={{ $json.scheme_id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "packet_json",
+              "value": "={{ {\n        worker_summary: 'Worker from ' + $('Normalize Case Data').item.json.state + ', occupation: ' + $('Normalize Case Data').item.json.occupation_type,\n        scheme_summary: $json.scheme_name + ' - ' + $json.eligibility_notes,\n        source_name: $json.source_name || 'myScheme',\n        source_url: $json.source_url || 'https://www.myscheme.gov.in/',\n        benefits_summary: $json.benefits_summary || '',\n        missing_documents: (Array.isArray($json.missing_docs) ? $json.missing_docs : (typeof $json.missing_docs === 'string' ? JSON.parse($json.missing_docs || '[]') : [])),\n        next_steps: ((Array.isArray($json.missing_docs) ? $json.missing_docs : (typeof $json.missing_docs === 'string' ? JSON.parse($json.missing_docs || '[]') : [])).length > 0\n          ? ['Complete missing documents', 'Review the cited official scheme page', 'Submit application']\n          : ['Review the cited official scheme page', 'Submit application']),\n      } }}",
+              "type": "object"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "dca2cd46-df42-4649-83c4-771e258acd64",
+      "name": "Build Application Packet",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3744,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "application_packets"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "cae2a434-df8b-4ec9-b79e-bd57e0797168",
+      "name": "Save Application Packet",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3968,
+        1712
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT   c.id as case_id,   c.session_id,   c.ai_intent,   c.created_at as case_created,   (SELECT COUNT(*) FROM case_scheme_matches WHERE case_id = c.id) as matched_schemes_count,   (SELECT created_at FROM document_checklists WHERE case_id = c.id ORDER BY created_at DESC LIMIT 1) as latest_checklist_at,   (SELECT created_at FROM application_packets WHERE case_id = c.id ORDER BY created_at DESC LIMIT 1) as latest_packet_at,   (SELECT COUNT(*) FROM reminders WHERE case_id = c.id) as reminder_count,   (SELECT handoff_status FROM human_handoffs WHERE case_id = c.id ORDER BY created_at DESC LIMIT 1) as latest_handoff_status FROM cases c WHERE (CASE WHEN '{{ $json.case_id }}' != '' THEN c.id::text = '{{ $json.case_id }}' ELSE c.session_id = '{{ $json.session_id }}' END) ORDER BY c.created_at DESC LIMIT 1",
+        "options": {}
+      },
+      "id": "b32ff84b-5a0b-48a9-9c7d-dba3c09376fd",
+      "name": "Get Case Status",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3072,
+        1904
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT s.* FROM schemes s JOIN case_scheme_matches csm ON s.id = csm.scheme_id WHERE csm.case_id = '{{ $json.case_id }}' ORDER BY csm.created_at DESC LIMIT 1",
+        "options": {
+          "queryBatching": "single",
+          "largeNumbersOutput": "text"
+        }
+      },
+      "id": "6bcf555f-3d6e-48f4-a99e-1256c0f79b90",
+      "name": "Get Scheme for Packet",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3072,
+        2624
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM document_checklists WHERE case_id = '{{ $json.case_id }}' ORDER BY created_at DESC LIMIT 1",
+        "options": {
+          "queryBatching": "single",
+          "largeNumbersOutput": "text"
+        }
+      },
+      "id": "828dbbe4-cbeb-4673-81b9-a00ddc2f70f3",
+      "name": "Get Checklist for Packet",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3072,
+        1712
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "outputDataFrom": "input1",
+        "options": {}
+      },
+      "id": "6f2f09c3-7427-4b3e-a36e-84a152fa55bd",
+      "name": "Merge Packet Data",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3520,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "scheme-response",
+              "name": "response",
+              "value": "={{ (() => {\n        const results = Array.isArray($json.matched_schemes) ? $json.matched_schemes : (typeof $json.matched_schemes === 'string' ? JSON.parse($json.matched_schemes || '[]') : []);\n        if (!results.length) {\n          return 'I could not find a source-backed worker scheme match yet. Please confirm your state, district, and occupation so I can try again.';\n        }\n        return 'I found ' + results.length + ' worker schemes.\\n\\n' + results.slice(0, 3).map((scheme, index) => (\n          (index + 1) + '. ' + scheme.scheme_name +\n          '\\nSource: ' + (scheme.source_name || 'myScheme') +\n          '\\nURL: ' + (scheme.source_url || 'https://www.myscheme.gov.in/') +\n          '\\nWhy it matches: ' + (scheme.eligibility_notes || 'Relevant for your worker profile.')\n        )).join('\\n\\n');\n      })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "b814b11d-52f6-493e-ad51-fac1ad458d52",
+      "name": "Format Scheme Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3968,
+        2096
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "checklist-response",
+              "name": "response",
+              "value": "={{ 'Document checklist created. Missing documents: ' +\n        ((Array.isArray($json.missing_docs) ? $json.missing_docs : JSON.parse($json.missing_docs || '[]')).join(', ') || 'None') +\n        '. Available documents: ' +\n        ((Array.isArray($json.available_docs) ? $json.available_docs : JSON.parse($json.available_docs || '[]')).join(', ') || 'None') +\n        '. Confirm the final document list on the official page before applying.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "690cdb74-80e3-4f17-9227-1c5e8590c340",
+      "name": "Format Checklist Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3968,
+        2480
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "packet-response",
+              "name": "response",
+              "value": "={{ (() => {\n        const packet = typeof $json.packet_json === 'string' ? JSON.parse($json.packet_json || '{}') : ($json.packet_json || {});\n        return 'Application packet generated. Source: ' + (packet.source_name || 'myScheme') + ' - ' + (packet.source_url || 'https://www.myscheme.gov.in/') + '. Next step: review the packet and continue on the official page.';\n      })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "a8acdbb9-a490-42ed-ad92-d9b5588110da",
+      "name": "Format Packet Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4192,
+        1712
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "status-response",
+              "name": "response",
+              "value": "={{ $json.case_id\n        ? ('Case status: created on ' + $json.case_created + '. Matched schemes: ' + ($json.matched_schemes_count || 0) + '. Latest checklist: ' + ($json.latest_checklist_at || 'Not created') + '. Latest packet: ' + ($json.latest_packet_at || 'Not created') + '. Pending reminders: ' + ($json.reminder_count || 0) + '. Human review: ' + ($json.latest_handoff_status || 'none') + '.')\n        : 'No case status was found yet for this session. Start with scheme discovery or worker registration first.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "ba875e2a-8740-41cb-94db-461eb8fa60dc",
+      "name": "Format Status Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3296,
+        1904
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "agg-1",
+              "name": "matched_schemes",
+              "value": "={{ Array.isArray($json.matched_schemes) ? $json.matched_schemes : (typeof $json.matched_schemes === 'string' ? JSON.parse($json.matched_schemes || '[]') : []) }}",
+              "type": "array"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c0d0f2a8-14f4-41c2-b28b-a2108b07866d",
+      "name": "Aggregate Matched Schemes",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3296,
+        2096
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "id-1",
+              "leftValue": "={{ $json.output.extracted_fields?.phone }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            },
+            {
+              "id": "id-2",
+              "leftValue": "={{ $json.output.extracted_fields?.name && $json.output.extracted_fields?.state }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "0fb99178-006b-4c3b-b683-31af7c6d9da6",
+      "name": "Check if Worker Data Available",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1280,
+        1376
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "full_name",
+              "value": "={{ $json.output.extracted_fields?.name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "mobile_number",
+              "value": "={{ $json.output.extracted_fields?.phone || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "state",
+              "value": "={{ $json.output.extracted_fields?.state || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "district",
+              "value": "={{ $json.output.extracted_fields?.district || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "occupation_type",
+              "value": "={{ $json.output.extracted_fields?.occupation_type || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "cce8e147-f552-4cf3-ba92-ff5bdbdebfdc",
+      "name": "Prepare Worker Profile from Chat",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1504,
+        1472
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO workers (full_name, mobile_number, state, district, occupation_type) VALUES ('{{ $json.full_name }}', '{{ $json.mobile_number }}', '{{ $json.state }}', '{{ $json.district }}', '{{ $json.occupation_type }}') ON CONFLICT (mobile_number) DO UPDATE SET full_name = COALESCE(NULLIF(EXCLUDED.full_name, ''), workers.full_name), state = COALESCE(NULLIF(EXCLUDED.state, ''), workers.state), district = COALESCE(NULLIF(EXCLUDED.district, ''), workers.district), occupation_type = COALESCE(NULLIF(EXCLUDED.occupation_type, ''), workers.occupation_type), updated_at = CURRENT_TIMESTAMP RETURNING id, full_name, mobile_number, state, district, occupation_type, age, aadhaar_available, eshram_registered",
+        "options": {}
+      },
+      "id": "5a5b7e8a-4af1-4a62-8421-fcd7342bf444",
+      "name": "Upsert Worker Profile from Chat",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1728,
+        1472
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "worker_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "full_name",
+              "value": "={{ $json.full_name }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "mobile_number",
+              "value": "={{ $json.mobile_number }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "state",
+              "value": "={{ $json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "district",
+              "value": "={{ $json.district }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "occupation_type",
+              "value": "={{ $json.occupation_type }}",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "age",
+              "value": "={{ $json.age }}",
+              "type": "number"
+            },
+            {
+              "id": "id-8",
+              "name": "aadhaar_available",
+              "value": "={{ $json.aadhaar_available }}",
+              "type": "string"
+            },
+            {
+              "id": "id-9",
+              "name": "eshram_registered",
+              "value": "={{ $json.eshram_registered }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "57b0e02c-3828-4914-94fc-fa359d0fb878",
+      "name": "Extract Worker ID from Chat",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1952,
+        1472
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "worker_id",
+              "value": "={{ $json.worker_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "session_id",
+              "value": "={{ $('Prepare Case Data').item.json.session_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "68b26814-d924-4da0-ac00-b8589907bfc2",
+      "name": "Prepare Case Data with Worker ID",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2176,
+        1376
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "missing_docs",
+              "value": "={{ $('Get Checklist for Packet').item.json && $('Get Checklist for Packet').item.json.id ? $('Get Checklist for Packet').item.json.missing_docs : [] }}",
+              "type": "array"
+            },
+            {
+              "id": "id-2",
+              "name": "available_docs",
+              "value": "={{ $('Get Checklist for Packet').item.json && $('Get Checklist for Packet').item.json.id ? $('Get Checklist for Packet').item.json.available_docs : [] }}",
+              "type": "array"
+            },
+            {
+              "id": "id-3",
+              "name": "scheme_id",
+              "value": "={{ $('Get Scheme for Packet').item.json.id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "scheme_name",
+              "value": "={{ $('Get Scheme for Packet').item.json.scheme_name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "eligibility_notes",
+              "value": "={{ $('Get Scheme for Packet').item.json.eligibility_notes || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "source_name",
+              "value": "={{ $('Get Scheme for Packet').item.json.source_name || 'myScheme' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "source_url",
+              "value": "={{ $('Get Scheme for Packet').item.json.source_url || 'https://www.myscheme.gov.in/' }}",
+              "type": "string"
+            },
+            {
+              "id": "id-8",
+              "name": "benefits_summary",
+              "value": "={{ $('Get Scheme for Packet').item.json.benefits_summary || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "ac8a2a33-67e9-4515-9a68-71b984db219c",
+      "name": "Prepare Checklist Data or Fallback",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3296,
+        1712
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "4e52ba10-df58-43b3-8c42-52bcb20af35f",
+      "name": "Initialize Database (Run Once)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        256,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "id-1",
+              "leftValue": "={{ $('Get Top Matched Scheme').item.json.id || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2e175c16-351f-45db-835f-16d5c6c6ed5c",
+      "name": "Check Scheme Exists for Checklist",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3296,
+        2288
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "id-1",
+              "leftValue": "={{ $('Get Scheme for Packet').item.json.id || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "163dd771-f809-4a8f-9259-2e92da8c39c4",
+      "name": "Check Scheme Exists for Packet",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3296,
+        2624
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "response",
+              "value": "No matched scheme found yet. Please discover schemes first by asking about available welfare schemes for your occupation and location.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9eeb0cbc-aa0a-448b-8438-d94ca1af6e2f",
+      "name": "No Scheme Found - Checklist Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        2288
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "response",
+              "value": "No matched scheme found yet. Please discover schemes first before generating a packet. Ask about available welfare schemes for your occupation.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ff69b780-aa86-4b9d-a9d1-3aecc0b7b751",
+      "name": "No Scheme Found - Packet Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        2672
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "hud-1",
+              "name": "response",
+              "value": "Document upload capture is not connected yet. Use the document-readiness checklist, confirm required documents on the official source page, and use DigiLocker if available.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "c5be4eab-a0e4-496c-ac28-04277d5cd384",
+      "name": "Handle Upload Docs [PLACEHOLDER - Future Work]",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3072,
+        944
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "hf-1",
+              "name": "case_id",
+              "value": "={{ $('Normalize Case Data').item.json.case_id }}",
+              "type": "string"
+            },
+            {
+              "id": "hf-2",
+              "name": "applicant_id",
+              "value": "={{ $('Normalize Case Data').item.json.applicant_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "hf-3",
+              "name": "reminder_type",
+              "value": "follow up on application",
+              "type": "string"
+            },
+            {
+              "id": "hf-4",
+              "name": "reminder_text",
+              "value": "={{ 'Follow up on case ' + $('Normalize Case Data').item.json.case_id + ' and review pending scheme or document steps.' }}",
+              "type": "string"
+            },
+            {
+              "id": "hf-5",
+              "name": "due_at",
+              "value": "={{ new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "hf-6",
+              "name": "sent_status",
+              "value": "pending",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "0061213a-1a9b-46ca-b4c8-7c9561b9b8a2",
+      "name": "Handle Follow Up [PLACEHOLDER - Future Work]",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3072,
+        1136
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ha-1",
+              "name": "case_id",
+              "value": "={{ $('Normalize Case Data').item.json.case_id }}",
+              "type": "string"
+            },
+            {
+              "id": "ha-2",
+              "name": "applicant_id",
+              "value": "={{ $('Normalize Case Data').item.json.applicant_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ha-3",
+              "name": "handoff_reason",
+              "value": "={{ 'Case flagged for admin review due to ambiguous or unresolved user intent.' }}",
+              "type": "string"
+            },
+            {
+              "id": "ha-4",
+              "name": "handoff_status",
+              "value": "pending",
+              "type": "string"
+            },
+            {
+              "id": "ha-5",
+              "name": "assigned_to",
+              "value": "unassigned",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "f08be927-168d-46af-89ca-cd3e57f08bec",
+      "name": "Handle Admin Review [PLACEHOLDER - Future Work]",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3072,
+        1328
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "he-1",
+              "name": "case_id",
+              "value": "={{ $('Normalize Case Data').item.json.case_id }}",
+              "type": "string"
+            },
+            {
+              "id": "he-2",
+              "name": "applicant_id",
+              "value": "={{ $('Normalize Case Data').item.json.applicant_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "he-3",
+              "name": "handoff_reason",
+              "value": "={{ 'Case flagged for human review because a grievance or escalation request was detected.' }}",
+              "type": "string"
+            },
+            {
+              "id": "he-4",
+              "name": "handoff_status",
+              "value": "pending",
+              "type": "string"
+            },
+            {
+              "id": "he-5",
+              "name": "assigned_to",
+              "value": "unassigned",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "a58ffd95-c474-4744-965d-c2bc20251c0e",
+      "name": "Handle Escalate Grievance [PLACEHOLDER - Future Work]",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3072,
+        1520
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Universal Eligibility Navigator",
+        "formDescription": "Use this form to find official scholarships, government schemes, job support, and document-readiness guidance.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Applicant Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Student"
+                  },
+                  {
+                    "option": "Unorganised Worker"
+                  },
+                  {
+                    "option": "Gig Worker"
+                  },
+                  {
+                    "option": "Employee"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Wants",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Scholarship"
+                  },
+                  {
+                    "option": "Government Scheme"
+                  },
+                  {
+                    "option": "Job/Career Support"
+                  },
+                  {
+                    "option": "Documents Readiness"
+                  },
+                  {
+                    "option": "Both"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Mobile Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "State",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Andhra Pradesh"
+                  },
+                  {
+                    "option": "Arunachal Pradesh"
+                  },
+                  {
+                    "option": "Assam"
+                  },
+                  {
+                    "option": "Bihar"
+                  },
+                  {
+                    "option": "Chhattisgarh"
+                  },
+                  {
+                    "option": "Goa"
+                  },
+                  {
+                    "option": "Gujarat"
+                  },
+                  {
+                    "option": "Haryana"
+                  },
+                  {
+                    "option": "Himachal Pradesh"
+                  },
+                  {
+                    "option": "Jharkhand"
+                  },
+                  {
+                    "option": "Karnataka"
+                  },
+                  {
+                    "option": "Kerala"
+                  },
+                  {
+                    "option": "Madhya Pradesh"
+                  },
+                  {
+                    "option": "Maharashtra"
+                  },
+                  {
+                    "option": "Manipur"
+                  },
+                  {
+                    "option": "Meghalaya"
+                  },
+                  {
+                    "option": "Mizoram"
+                  },
+                  {
+                    "option": "Nagaland"
+                  },
+                  {
+                    "option": "Odisha"
+                  },
+                  {
+                    "option": "Punjab"
+                  },
+                  {
+                    "option": "Rajasthan"
+                  },
+                  {
+                    "option": "Sikkim"
+                  },
+                  {
+                    "option": "Tamil Nadu"
+                  },
+                  {
+                    "option": "Telangana"
+                  },
+                  {
+                    "option": "Tripura"
+                  },
+                  {
+                    "option": "Uttar Pradesh"
+                  },
+                  {
+                    "option": "Uttarakhand"
+                  },
+                  {
+                    "option": "West Bengal"
+                  },
+                  {
+                    "option": "Andaman and Nicobar Islands"
+                  },
+                  {
+                    "option": "Chandigarh"
+                  },
+                  {
+                    "option": "Dadra and Nagar Haveli and Daman and Diu"
+                  },
+                  {
+                    "option": "Delhi"
+                  },
+                  {
+                    "option": "Jammu and Kashmir"
+                  },
+                  {
+                    "option": "Ladakh"
+                  },
+                  {
+                    "option": "Lakshadweep"
+                  },
+                  {
+                    "option": "Puducherry"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "District",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Age",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Gender",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Male"
+                  },
+                  {
+                    "option": "Female"
+                  },
+                  {
+                    "option": "Other"
+                  },
+                  {
+                    "option": "Prefer not to say"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Category / Community",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "General"
+                  },
+                  {
+                    "option": "OBC"
+                  },
+                  {
+                    "option": "SC"
+                  },
+                  {
+                    "option": "ST"
+                  },
+                  {
+                    "option": "EWS"
+                  },
+                  {
+                    "option": "Minority"
+                  },
+                  {
+                    "option": "Other"
+                  },
+                  {
+                    "option": "Prefer not to say"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Annual Family Income",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Disability Status",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "Prefer not to say"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Aadhaar Available",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Applied"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Bank Account Available",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "e-Shram Registered",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Don't Know"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "DigiLocker Available",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Education Level",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Below 10th"
+                  },
+                  {
+                    "option": "10th Pass"
+                  },
+                  {
+                    "option": "12th Pass"
+                  },
+                  {
+                    "option": "Diploma"
+                  },
+                  {
+                    "option": "Graduate"
+                  },
+                  {
+                    "option": "Post-Graduate"
+                  },
+                  {
+                    "option": "Doctorate"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Current Class / Course"
+            },
+            {
+              "fieldLabel": "Institution Name"
+            },
+            {
+              "fieldLabel": "Marks / Percentage"
+            },
+            {
+              "fieldLabel": "Occupation Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Construction Worker"
+                  },
+                  {
+                    "option": "Domestic Worker"
+                  },
+                  {
+                    "option": "Street Vendor"
+                  },
+                  {
+                    "option": "Agricultural Labourer"
+                  },
+                  {
+                    "option": "Gig Worker"
+                  },
+                  {
+                    "option": "Migrant Worker"
+                  },
+                  {
+                    "option": "Self-Employed"
+                  },
+                  {
+                    "option": "Employee"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Employment Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Permanent"
+                  },
+                  {
+                    "option": "Contract"
+                  },
+                  {
+                    "option": "Daily Wage"
+                  },
+                  {
+                    "option": "Self-Employed"
+                  },
+                  {
+                    "option": "Unemployed"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Preferred Language",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "English"
+                  },
+                  {
+                    "option": "Hindi"
+                  },
+                  {
+                    "option": "Odia"
+                  },
+                  {
+                    "option": "Bengali"
+                  },
+                  {
+                    "option": "Telugu"
+                  },
+                  {
+                    "option": "Tamil"
+                  },
+                  {
+                    "option": "Marathi"
+                  },
+                  {
+                    "option": "Gujarati"
+                  },
+                  {
+                    "option": "Punjabi"
+                  },
+                  {
+                    "option": "Malayalam"
+                  },
+                  {
+                    "option": "Kannada"
+                  },
+                  {
+                    "option": "Urdu"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Consent to store profile and case history (Yes/No)",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b204e540-26ef-4ecd-820a-9cc7177747ce",
+      "name": "Universal Eligibility Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        256,
+        624
+      ],
+      "webhookId": "cdc5d95a-cfdb-4746-bbbc-1b415568d618"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ua-1",
+              "name": "full_name",
+              "value": "={{ ($json['Full Name'] || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-2",
+              "name": "mobile_number",
+              "value": "={{ ($json['Mobile Number'] || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-3",
+              "name": "applicant_type",
+              "value": "={{ $json['Applicant Type'] || 'Other' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-4",
+              "name": "wants",
+              "value": "={{ $json['Wants'] || 'Government Scheme' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-5",
+              "name": "state",
+              "value": "={{ $json['State'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-6",
+              "name": "district",
+              "value": "={{ $json['District'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-7",
+              "name": "age",
+              "value": "={{ Number($json['Age'] || 0) || null }}",
+              "type": "number"
+            },
+            {
+              "id": "ua-8",
+              "name": "gender",
+              "value": "={{ $json['Gender'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-9",
+              "name": "category",
+              "value": "={{ $json['Category / Community'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-10",
+              "name": "annual_family_income",
+              "value": "={{ ($json['Annual Family Income'] || '').toString() }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-11",
+              "name": "income_numeric",
+              "value": "={{ Number($json['Annual Family Income'] || 0) || null }}",
+              "type": "number"
+            },
+            {
+              "id": "ua-12",
+              "name": "disability_status",
+              "value": "={{ $json['Disability Status'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-13",
+              "name": "aadhaar_available",
+              "value": "={{ $json['Aadhaar Available'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-14",
+              "name": "bank_account_available",
+              "value": "={{ $json['Bank Account Available'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-15",
+              "name": "eshram_registered",
+              "value": "={{ $json['e-Shram Registered'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-16",
+              "name": "digilocker_available",
+              "value": "={{ $json['DigiLocker Available'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-17",
+              "name": "education_level",
+              "value": "={{ $json['Education Level'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-18",
+              "name": "current_class_or_course",
+              "value": "={{ $json['Current Class / Course'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-19",
+              "name": "institution_name",
+              "value": "={{ $json['Institution Name'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-20",
+              "name": "marks_percentage",
+              "value": "={{ ($json['Marks / Percentage'] || '').toString() }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-21",
+              "name": "marks_numeric",
+              "value": "={{ Number(($json['Marks / Percentage'] || '').toString().replace('%', '')) || null }}",
+              "type": "number"
+            },
+            {
+              "id": "ua-22",
+              "name": "occupation_type",
+              "value": "={{ $json['Occupation Type'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-23",
+              "name": "employment_type",
+              "value": "={{ $json['Employment Type'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-24",
+              "name": "preferred_language",
+              "value": "={{ $json['Preferred Language'] || 'English' }}",
+              "type": "string"
+            },
+            {
+              "id": "ua-25",
+              "name": "consent_given",
+              "value": "={{ $json['Consent to store profile and case history (Yes/No)'] || 'No' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "eb7d8b00-a7cb-4091-b170-5cff9553fa18",
+      "name": "Normalize Applicant Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rs-1",
+              "name": "wants_scholarship",
+              "value": "={{ ['Scholarship', 'Both'].includes($json.wants) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "rs-2",
+              "name": "wants_scheme",
+              "value": "={{ ['Government Scheme', 'Both'].includes($json.wants) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "rs-3",
+              "name": "wants_job_support",
+              "value": "={{ $json.wants === 'Job/Career Support' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "rs-4",
+              "name": "wants_documents_readiness",
+              "value": "={{ $json.wants === 'Documents Readiness' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "rs-5",
+              "name": "wants_both",
+              "value": "={{ $json.wants === 'Both' }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "16ae80a8-b9f4-4d38-9b0d-3bdb6527e0a3",
+      "name": "Route by Search Type",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        928,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nif (!input.wants_scholarship && !input.wants_both) {\n  return [{ json: { ...input, skip_result: true, adapter_name: 'scholarship' } }];\n}\n\nconst scholarshipReason = [];\nif (input.applicant_type) scholarshipReason.push(`you are a ${input.applicant_type.toLowerCase()}`);\nif (input.state) scholarshipReason.push(`you are based in ${input.state}`);\nif (input.education_level) scholarshipReason.push(`your education level is ${input.education_level}`);\nif (input.current_class_or_course) scholarshipReason.push(`you mentioned ${input.current_class_or_course}`);\nif (input.category) scholarshipReason.push(`your category/community is ${input.category}`);\nif (input.disability_status && input.disability_status.toLowerCase() === 'yes') scholarshipReason.push('you indicated disability status');\n\nconst baseReason = scholarshipReason.length\n  ? 'This matches because ' + scholarshipReason.join(', ') + '.'\n  : 'This matches because you asked for scholarship support.';\n\nreturn [\n  {\n    json: {\n      ...input,\n      result_type: 'scholarship',\n      result_name: 'National Scholarship Portal scholarship discovery',\n      source_name: 'National Scholarship Portal',\n      source_url: 'https://scholarships.gov.in/',\n      apply_link: 'https://scholarships.gov.in/',\n      eligibility_summary: 'Use the official portal to filter scholarships by state, education level, course, community, disability status, and family income. Exact eligibility must be confirmed on the official scholarship page.',\n      benefits_summary: 'Official entry point for many central and state scholarship opportunities and application tracking.',\n      required_docs: [],\n      reason_for_match: baseReason,\n    },\n  },\n  {\n    json: {\n      ...input,\n      result_type: 'scholarship',\n      result_name: 'Ministry of Education scholarship guidance',\n      source_name: 'Ministry of Education',\n      source_url: 'https://www.education.gov.in/en/scholarships-education-loan',\n      apply_link: 'https://www.education.gov.in/en/scholarships-education-loan',\n      eligibility_summary: 'Official education-sector scholarship and education-support guidance. Use it to confirm scholarship categories and follow the linked official application pages.',\n      benefits_summary: 'Official guidance source for education-linked support and scholarship navigation.',\n      required_docs: [],\n      reason_for_match: input.current_class_or_course\n        ? 'This matches because you asked for scholarship support and provided course details for refinement.'\n        : 'This matches because you asked for scholarship support, but exact scholarship filtering still needs course and category confirmation.',\n    },\n  },\n];"
+      },
+      "id": "71bf161a-f399-434a-a630-a24af0c8a7cd",
+      "name": "Search Scholarships",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst results = [];\nconst applicantType = (input.applicant_type || '').toLowerCase();\nconst wantsScheme = Boolean(input.wants_scheme || input.wants_both);\nconst wantsJobSupport = Boolean(input.wants_job_support);\nconst wantsDocs = Boolean(input.wants_documents_readiness);\nconst workerLike = ['unorganised worker', 'gig worker'].includes(applicantType) || (input.occupation_type || '').toLowerCase().includes('worker');\n\nif (wantsScheme || input.wants_both || applicantType === 'employee' || workerLike) {\n  results.push({\n    ...input,\n    result_type: 'government_scheme',\n    result_name: 'myScheme guided discovery for official schemes',\n    source_name: 'myScheme',\n    source_url: 'https://www.myscheme.gov.in/',\n    apply_link: 'https://www.myscheme.gov.in/',\n    eligibility_summary: 'Use the official myScheme platform to narrow schemes by state, income, community, disability, applicant type, and occupation. Exact eligibility must be confirmed on each official scheme page.',\n    benefits_summary: 'Official discovery path for central and state government schemes and benefits.',\n    required_docs: [],\n    reason_for_match: `This matches because you asked for scheme support and your profile includes ${input.applicant_type || 'an applicant profile'} in ${input.state || 'India'}.`,\n  });\n  results.push({\n    ...input,\n    result_type: 'service_access',\n    result_name: 'UMANG service access and status companion',\n    source_name: 'UMANG',\n    source_url: 'https://web.umang.gov.in/',\n    apply_link: 'https://web.umang.gov.in/',\n    eligibility_summary: 'Use UMANG to continue service journeys, check service availability, and follow official government-service links where supported. Confirm the exact workflow on the official service page.',\n    benefits_summary: 'Official companion portal for government services, applications, and status journeys.',\n    required_docs: [],\n    reason_for_match: 'This matches because you asked for an official service or application path, and UMANG is a practical companion source.',\n  });\n}\n\nif (workerLike) {\n  results.push({\n    ...input,\n    result_type: 'government_scheme',\n    result_name: input.eshram_registered === 'Yes' ? 'e-Shram profile and benefit-readiness check' : 'e-Shram registration and readiness',\n    source_name: 'e-Shram',\n    source_url: 'https://eshram.gov.in/',\n    apply_link: 'https://eshram.gov.in/',\n    eligibility_summary: 'Official worker-registration platform for unorganised and gig workers. This workflow does not fetch live worker data from e-Shram, so final eligibility and linked benefits must be confirmed on the official portal.',\n    benefits_summary: input.eshram_registered === 'Yes'\n      ? 'Helps you continue with official worker-readiness and linked welfare discovery.'\n      : 'Recommended next step if you are an unorganised or gig worker and e-Shram registration is still pending.',\n    required_docs: [],\n    reason_for_match: input.eshram_registered === 'Yes'\n      ? 'This matches because you are in a worker profile where e-Shram readiness remains relevant.'\n      : 'This matches because you are in a worker profile and e-Shram is not marked as completed yet.',\n  });\n}\n\nif (wantsDocs || input.digilocker_available === 'No' || input.wants_both) {\n  results.push({\n    ...input,\n    result_type: 'document_readiness',\n    result_name: input.digilocker_available === 'Yes' ? 'DigiLocker document-readiness helper' : 'DigiLocker setup for document readiness',\n    source_name: 'DigiLocker',\n    source_url: 'https://www.digilocker.gov.in/',\n    apply_link: 'https://www.digilocker.gov.in/',\n    eligibility_summary: 'Official document-wallet platform that can make document collection easier. This workflow does not fetch documents directly from DigiLocker.',\n    benefits_summary: 'Useful for storing and sharing official digital documents during applications.',\n    required_docs: [],\n    reason_for_match: input.digilocker_available === 'Yes'\n      ? 'This matches because DigiLocker is already available and can support document readiness.'\n      : 'This matches because document readiness matters for your case and DigiLocker is not available yet.',\n  });\n}\n\nif (wantsJobSupport || ['gig worker', 'employee', 'other'].includes(applicantType)) {\n  results.push({\n    ...input,\n    result_type: 'job_career_support',\n    result_name: 'National Career Service job and career support',\n    source_name: 'NCS',\n    source_url: 'https://www.ncs.gov.in/',\n    apply_link: 'https://www.ncs.gov.in/',\n    eligibility_summary: 'Official employment-support portal for jobs, counselling, skilling, and career services. Confirm final service availability on the official NCS page.',\n    benefits_summary: 'Official job-search and career-support source for applicants seeking employment help.',\n    required_docs: [],\n    reason_for_match: 'This matches because you asked for job or career support, and NCS is the official source to start from.',\n  });\n}\n\nif (!results.length) {\n  return [{ json: { ...input, skip_result: true, adapter_name: 'service' } }];\n}\n\nreturn results.map((result) => ({ json: result }));"
+      },
+      "id": "c5e7cc75-3c38-4506-8d43-018b4a062f8e",
+      "name": "Search Schemes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "es-1",
+              "name": "result_type",
+              "value": "={{ $json.result_type || \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "8f9c9b39-0029-4fbb-a715-f8cc30a816a7",
+      "name": "Extract Scholarship Results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sg-1",
+              "name": "result_type",
+              "value": "={{ $json.result_type || \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "688f8af9-6db5-4ac7-aed0-eb6c0e58713d",
+      "name": "Extract Scheme Results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "8c5a176b-eb17-435b-b6a5-90a9066ff755",
+      "name": "Merge Search Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1600,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputItems = $input.all().map((item) => item.json);\nconst applicant = inputItems.find((item) => item.applicant_id) || {};\nconst incomeNumeric = Number(applicant.income_numeric || 0) || 0;\n\nconst ranked = inputItems\n  .filter((item) => !item.skip_result && item.result_name)\n  .map((result) => {\n    let score = 0;\n    const sourceName = (result.source_name || '').toLowerCase();\n    const resultType = (result.result_type || '').toLowerCase();\n\n    if (applicant.wants_scholarship && resultType === 'scholarship') score += 35;\n    if (applicant.wants_scheme && resultType === 'government_scheme') score += 32;\n    if (applicant.wants_job_support && resultType === 'job_career_support') score += 35;\n    if (applicant.wants_documents_readiness && resultType === 'document_readiness') score += 30;\n    if (applicant.wants_both && ['scholarship', 'government_scheme', 'service_access'].includes(resultType)) score += 20;\n\n    if ((applicant.applicant_type || '') === 'Student' && resultType === 'scholarship') score += 25;\n    if (['Unorganised Worker', 'Gig Worker'].includes(applicant.applicant_type || '') && sourceName === 'e-shram') score += 25;\n    if ((applicant.applicant_type || '') === 'Employee' && sourceName === 'ncs') score += 12;\n    if ((applicant.occupation_type || '') && ['government_scheme', 'job_career_support'].includes(resultType)) score += 8;\n\n    if ((applicant.state || '') && ['myscheme', 'national scholarship portal'].includes(sourceName)) score += 8;\n    if ((applicant.category || '') && ['myscheme', 'national scholarship portal'].includes(sourceName)) score += 7;\n    if ((applicant.gender || '') && applicant.gender !== 'Prefer not to say') score += 4;\n    if ((applicant.disability_status || '').toLowerCase() === 'yes') score += 6;\n    if ((applicant.education_level || '') && resultType === 'scholarship') score += 12;\n    if ((applicant.current_class_or_course || '') && resultType === 'scholarship') score += 8;\n    if (incomeNumeric > 0 && incomeNumeric <= 300000 && ['scholarship', 'government_scheme'].includes(resultType)) score += 8;\n    if ((applicant.aadhaar_available || '') === 'Yes') score += 4;\n    if ((applicant.bank_account_available || '') === 'Yes') score += 4;\n    if ((applicant.eshram_registered || '') === 'Yes' && sourceName === 'e-shram') score += 5;\n    if ((applicant.digilocker_available || '') === 'No' && sourceName === 'digilocker') score += 10;\n    if ((applicant.digilocker_available || '') === 'Yes' && sourceName === 'digilocker') score += 6;\n\n    return {\n      ...result,\n      score,\n    };\n  })\n  .sort((a, b) => b.score - a.score || a.result_name.localeCompare(b.result_name))\n  .slice(0, 5)\n  .map((result, index) => ({\n    ...result,\n    option_number: index + 1,\n  }));\n\nif (!ranked.length) {\n  ranked.push({\n    ...applicant,\n    option_number: 1,\n    result_type: 'government_scheme',\n    result_name: 'Official guidance fallback on myScheme',\n    source_name: 'myScheme',\n    source_url: 'https://www.myscheme.gov.in/',\n    apply_link: 'https://www.myscheme.gov.in/',\n    eligibility_summary: 'No exact result card could be ranked from the current profile. Please refine your details and confirm the final requirements on the official source page.',\n    benefits_summary: 'Safe official-source fallback for continued scheme discovery.',\n    required_docs: [],\n    score: 1,\n    reason_for_match: 'This is a safe fallback because no stronger official result card was available from the current profile.',\n  });\n}\n\nreturn [\n  {\n    json: {\n      ...applicant,\n      all_results: ranked,\n      result_count: ranked.length,\n      needs_refinement: ranked.every((result) => result.score <= 10),\n    },\n  },\n];"
+      },
+      "id": "b2caa0cf-7699-43e2-bf7f-b99b84ff5ff9",
+      "name": "Score and Rank Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1824,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "top-1",
+              "name": "all_results",
+              "value": "={{ $json.all_results || [] }}",
+              "type": "array"
+            },
+            {
+              "id": "top-2",
+              "name": "result_count",
+              "value": "={{ $json.result_count || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "top-3",
+              "name": "needs_refinement",
+              "value": "={{ $json.needs_refinement || false }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "3aa71748-e21a-4ef0-a0dc-bcb256a93fc6",
+      "name": "Aggregate Top 5 Results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2048,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "DELETE FROM eligibility_search_results WHERE case_id = '{{ $json.case_id }}'::uuid; INSERT INTO eligibility_search_results (applicant_id, case_id, result_type, result_name, source_url, source_name, eligibility_summary, benefits_summary, required_docs, apply_link, score, reason_for_match) SELECT '{{ $json.applicant_id }}'::uuid, '{{ $json.case_id }}'::uuid, (result->>'result_type')::text, (result->>'result_name')::text, (result->>'source_url')::text, (result->>'source_name')::text, (result->>'eligibility_summary')::text, (result->>'benefits_summary')::text, COALESCE(result->'required_docs', '[]'::jsonb), (result->>'apply_link')::text, COALESCE((result->>'score')::numeric, 0), COALESCE(result->>'reason_for_match', '') FROM jsonb_array_elements($_json_${{ JSON.stringify($json.all_results || []).replace(/'/g, \"''\") }}$_json_$::jsonb) AS result; INSERT INTO audit_events (case_id, applicant_id, event_type, event_summary, source_url) VALUES ('{{ $json.case_id }}'::uuid, '{{ $json.applicant_id }}'::uuid, 'awaiting_user_selection', 'Stored {{ $json.result_count || 0 }} ranked official result cards and waiting for user selection.', NULL); SELECT   '{{ $json.applicant_id }}'::uuid AS applicant_id,   '{{ $json.case_id }}'::uuid AS case_id,   '{{ ($json.preferred_language || 'English').replace(/'/g, \"''\") }}'::text AS preferred_language,   $_json_${{ JSON.stringify($json.all_results || []).replace(/'/g, \"''\") }}$_json_$::jsonb AS all_results,   {{ $json.result_count || 0 }}::int AS stored_results_count,   {{ $json.needs_refinement ? 1 : 0 }}::int AS needs_refinement_flag;",
+        "options": {}
+      },
+      "id": "81ae6464-cf60-4a3d-a471-f113c7c1fffe",
+      "name": "Save Search Results to DB",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2272,
+        624
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fucp-1",
+              "name": "top_5_results",
+              "value": "={{ Array.isArray($json.all_results) ? $json.all_results : (typeof $json.all_results === 'string' ? JSON.parse($json.all_results || '[]') : []) }}",
+              "type": "array"
+            },
+            {
+              "id": "fucp-2",
+              "name": "response_message",
+              "value": "={{ (() => {\n        const results = Array.isArray($json.all_results) ? $json.all_results : (typeof $json.all_results === 'string' ? JSON.parse($json.all_results || '[]') : []);\n        const lang = ($json.preferred_language || 'English').toLowerCase();\n        const lines = results.map((result) => (\n          result.option_number + '. ' + result.result_name +\n          '\\nSource: ' + result.source_name +\n          '\\nURL: ' + result.source_url +\n          '\\nWhy it matches: ' + result.reason_for_match\n        )).join('\\n\\n');\n\n        if (lang.includes('hindi')) {\n          return 'मैंने आपकी प्रोफ़ाइल के लिए ' + results.length + ' आधिकारिक विकल्प तैयार किए हैं.\\n\\n' +\n            lines +\n            '\\n\\nअगला कदम: “Universal Opportunity Selection Form” खोलें, वही मोबाइल नंबर डालें, और विकल्प संख्या या सही परिणाम नाम भेजें.';\n        }\n\n        return 'I found ' + results.length + ' official options for your profile.\\n\\n' +\n          lines +\n          '\\n\\nNext step: open the “Universal Opportunity Selection Form”, enter the same mobile number, and submit either the option number or the exact result name.';\n      })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "7509c864-50be-4af1-a03c-6ef95d6bb667",
+      "name": "Format User Choice Prompt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2496,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH inserted AS (   INSERT INTO selected_opportunities (applicant_id, case_id, result_type, result_name, source_url, apply_link, selected_by_user)   VALUES ('{{ $json.applicant_id }}'::uuid, '{{ $json.case_id }}'::uuid, '{{ ($json.result_type || '').replace(/'/g, \"''\") }}', '{{ ($json.result_name || '').replace(/'/g, \"''\") }}', '{{ ($json.source_url || '').replace(/'/g, \"''\") }}', '{{ ($json.apply_link || '').replace(/'/g, \"''\") }}', '{{ ($json.selected_by_user || '').replace(/'/g, \"''\") }}')   RETURNING id, applicant_id, case_id, result_type, result_name, source_url, apply_link, selected_by_user ), audited AS (   INSERT INTO audit_events (case_id, applicant_id, event_type, event_summary, source_url)   SELECT case_id, applicant_id, 'selected_opportunity', 'User selected ' || result_name, source_url FROM inserted   RETURNING id ) SELECT inserted.*,   '{{ ($json.full_name || '').replace(/'/g, \"''\") }}'::text AS full_name,   '{{ ($json.applicant_type || '').replace(/'/g, \"''\") }}'::text AS applicant_type,   '{{ ($json.wants || '').replace(/'/g, \"''\") }}'::text AS wants,   '{{ ($json.state || '').replace(/'/g, \"''\") }}'::text AS state,   '{{ ($json.district || '').replace(/'/g, \"''\") }}'::text AS district,   '{{ ($json.preferred_language || 'English').replace(/'/g, \"''\") }}'::text AS preferred_language,   '{{ ($json.source_name || '').replace(/'/g, \"''\") }}'::text AS source_name,   '{{ ($json.reason_for_match || '').replace(/'/g, \"''\") }}'::text AS reason_for_match,   '{{ ($json.eligibility_summary || '').replace(/'/g, \"''\") }}'::text AS eligibility_summary,   '{{ ($json.benefits_summary || '').replace(/'/g, \"''\") }}'::text AS benefits_summary,   '{{ ($json.aadhaar_available || '').replace(/'/g, \"''\") }}'::text AS aadhaar_available,   '{{ ($json.bank_account_available || '').replace(/'/g, \"''\") }}'::text AS bank_account_available,   '{{ ($json.eshram_registered || '').replace(/'/g, \"''\") }}'::text AS eshram_registered,   '{{ ($json.digilocker_available || '').replace(/'/g, \"''\") }}'::text AS digilocker_available,   '{{ ($json.education_level || '').replace(/'/g, \"''\") }}'::text AS education_level,   '{{ ($json.current_class_or_course || '').replace(/'/g, \"''\") }}'::text AS current_class_or_course,   '{{ ($json.institution_name || '').replace(/'/g, \"''\") }}'::text AS institution_name,   '{{ ($json.marks_percentage || '').replace(/'/g, \"''\") }}'::text AS marks_percentage,   $_json_${{ JSON.stringify($json.required_docs || []).replace(/'/g, \"''\") }}$_json_$::jsonb AS required_docs_json FROM inserted;",
+        "options": {}
+      },
+      "id": "809d3f00-c355-4e25-b980-d3f39311026b",
+      "name": "Save Selected Opportunity",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2720,
+        624
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst rawRequired = input.required_docs_json ?? input.required_docs;\nconst requiredDocs = Array.isArray(rawRequired)\n  ? rawRequired\n  : (typeof rawRequired === 'string' ? JSON.parse(rawRequired || '[]') : []);\n\nconst availableDocs = [];\nif (input.aadhaar_available === 'Yes') availableDocs.push('Aadhaar');\nif (input.bank_account_available === 'Yes') availableDocs.push('Bank Account');\nif (input.eshram_registered === 'Yes') availableDocs.push('e-Shram Registration');\nif (input.digilocker_available === 'Yes') availableDocs.push('DigiLocker Ready');\nif (input.education_level) availableDocs.push('Education Details');\nif (input.current_class_or_course) availableDocs.push('Current Class / Course Details');\nif (input.institution_name) availableDocs.push('Institution Details');\nif (input.marks_percentage) availableDocs.push('Marks / Percentage Details');\n\nconst missingDocs = requiredDocs.filter((doc) => !availableDocs.some((available) => available.toLowerCase().includes(String(doc).toLowerCase())));\nconst documentNote = requiredDocs.length\n  ? 'Missing documents are based on source-backed guidance only. Confirm the final list on the official page before applying.'\n  : 'The official source did not clearly list required documents. Please confirm the document list on the official application page.';\n\nreturn [{\n  json: {\n    ...input,\n    required_docs: requiredDocs,\n    available_docs: availableDocs,\n    missing_docs: missingDocs,\n    document_note: documentNote,\n  },\n}];"
+      },
+      "id": "e09f4af9-eaed-4e06-aad8-a84ea3415f79",
+      "name": "Generate Document Checklist for Selection",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2944,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH inserted AS (   INSERT INTO opportunity_document_checklists (applicant_id, case_id, result_name, required_docs, available_docs, missing_docs, source_url)   VALUES ('{{ $json.applicant_id }}'::uuid, '{{ $json.case_id }}'::uuid, '{{ ($json.result_name || '').replace(/'/g, \"''\") }}', $_json_${{ JSON.stringify($json.required_docs || []).replace(/'/g, \"''\") }}$_json_$::jsonb, $_json_${{ JSON.stringify($json.available_docs || []).replace(/'/g, \"''\") }}$_json_$::jsonb, $_json_${{ JSON.stringify($json.missing_docs || []).replace(/'/g, \"''\") }}$_json_$::jsonb, '{{ ($json.source_url || '').replace(/'/g, \"''\") }}')   RETURNING id ), audited AS (   INSERT INTO audit_events (case_id, applicant_id, event_type, event_summary, source_url)   VALUES ('{{ $json.case_id }}'::uuid, '{{ $json.applicant_id }}'::uuid, 'document_checklist_created', 'Created readiness checklist for {{ ($json.result_name || '').replace(/'/g, \"''\") }}', '{{ ($json.source_url || '').replace(/'/g, \"''\") }}')   RETURNING id ) SELECT   '{{ $json.case_id }}'::uuid AS case_id,   '{{ $json.applicant_id }}'::uuid AS applicant_id,   '{{ ($json.result_name || '').replace(/'/g, \"''\") }}'::text AS result_name,   '{{ ($json.source_name || '').replace(/'/g, \"''\") }}'::text AS source_name,   '{{ ($json.source_url || '').replace(/'/g, \"''\") }}'::text AS source_url,   '{{ ($json.apply_link || '').replace(/'/g, \"''\") }}'::text AS apply_link,   '{{ ($json.reason_for_match || '').replace(/'/g, \"''\") }}'::text AS reason_for_match,   '{{ ($json.eligibility_summary || '').replace(/'/g, \"''\") }}'::text AS eligibility_summary,   '{{ ($json.benefits_summary || '').replace(/'/g, \"''\") }}'::text AS benefits_summary,   '{{ ($json.full_name || '').replace(/'/g, \"''\") }}'::text AS full_name,   '{{ ($json.applicant_type || '').replace(/'/g, \"''\") }}'::text AS applicant_type,   '{{ ($json.preferred_language || 'English').replace(/'/g, \"''\") }}'::text AS preferred_language,   '{{ ($json.document_note || '').replace(/'/g, \"''\") }}'::text AS document_note,   $_json_${{ JSON.stringify($json.required_docs || []).replace(/'/g, \"''\") }}$_json_$::jsonb AS required_docs,   $_json_${{ JSON.stringify($json.available_docs || []).replace(/'/g, \"''\") }}$_json_$::jsonb AS available_docs,   $_json_${{ JSON.stringify($json.missing_docs || []).replace(/'/g, \"''\") }}$_json_$::jsonb AS missing_docs ;",
+        "options": {}
+      },
+      "id": "b5e0be1c-82fc-4d76-bba9-2ae7b864cc24",
+      "name": "Save Opportunity Checklist",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3168,
+        624
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst requiredDocs = Array.isArray(input.required_docs) ? input.required_docs : (typeof input.required_docs === 'string' ? JSON.parse(input.required_docs || '[]') : []);\nconst availableDocs = Array.isArray(input.available_docs) ? input.available_docs : (typeof input.available_docs === 'string' ? JSON.parse(input.available_docs || '[]') : []);\nconst missingDocs = Array.isArray(input.missing_docs) ? input.missing_docs : (typeof input.missing_docs === 'string' ? JSON.parse(input.missing_docs || '[]') : []);\n\nconst nextSteps = [];\nif (missingDocs.length) nextSteps.push('Collect or confirm the missing items: ' + missingDocs.join(', '));\nif (['Unorganised Worker', 'Gig Worker'].includes(input.applicant_type || '') && input.eshram_registered !== 'Yes') {\n  nextSteps.push('Complete e-Shram registration if the selected service expects worker registration.');\n}\nif (input.digilocker_available !== 'Yes') {\n  nextSteps.push('Set up DigiLocker to keep your documents ready for submission.');\n}\nif (!requiredDocs.length) {\n  nextSteps.push('Confirm the final document list on the official application page before applying.');\n}\nnextSteps.push('Review the official source page: ' + input.source_url);\nnextSteps.push('Continue from the official apply link: ' + (input.apply_link || input.source_url));\n\nconst packetJson = {\n  applicant_summary: {\n    full_name: input.full_name,\n    applicant_type: input.applicant_type,\n    state: input.state,\n    district: input.district,\n    preferred_language: input.preferred_language,\n  },\n  selected_opportunity_summary: {\n    result_name: input.result_name,\n    result_type: input.result_type,\n    source_name: input.source_name,\n  },\n  reason_it_matches: input.reason_for_match,\n  eligibility_summary: input.eligibility_summary,\n  benefits_summary: input.benefits_summary,\n  required_documents: requiredDocs,\n  available_documents: availableDocs,\n  missing_documents: missingDocs,\n  apply_link: input.apply_link,\n  source_url: input.source_url,\n  recommended_next_steps: nextSteps,\n  document_note: input.document_note,\n};\n\nreturn [{\n  json: {\n    ...input,\n    packet_json: packetJson,\n  },\n}];"
+      },
+      "id": "669c9822-befb-471d-ac2e-c1b64c5479c5",
+      "name": "Generate Application Packet for Selection",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3392,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE TABLE IF NOT EXISTS applicants (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   full_name TEXT,   mobile_number TEXT UNIQUE,   applicant_type TEXT,   wants TEXT,   state TEXT,   district TEXT,   age INTEGER,   gender TEXT,   category TEXT,   annual_family_income TEXT,   disability_status TEXT,   aadhaar_available TEXT,   bank_account_available TEXT,   eshram_registered TEXT,   digilocker_available TEXT,   education_level TEXT,   current_class_or_course TEXT,   institution_name TEXT,   marks_percentage TEXT,   occupation_type TEXT,   employment_type TEXT,   preferred_language TEXT,   consent_given TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); ALTER TABLE applicants ADD COLUMN IF NOT EXISTS income NUMERIC; ALTER TABLE applicants ADD COLUMN IF NOT EXISTS course TEXT; ALTER TABLE applicants ADD COLUMN IF NOT EXISTS marks NUMERIC; CREATE UNIQUE INDEX IF NOT EXISTS applicants_mobile_number_uq ON applicants (mobile_number); CREATE TABLE IF NOT EXISTS eligibility_search_results (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   applicant_id UUID,   case_id UUID,   result_type TEXT,   result_name TEXT,   source_url TEXT,   source_name TEXT,   eligibility_summary TEXT,   benefits_summary TEXT,   required_docs JSONB,   apply_link TEXT,   score NUMERIC,   reason_for_match TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); ALTER TABLE eligibility_search_results ADD COLUMN IF NOT EXISTS case_id UUID; ALTER TABLE eligibility_search_results ADD COLUMN IF NOT EXISTS source_name TEXT; ALTER TABLE eligibility_search_results ADD COLUMN IF NOT EXISTS benefits_summary TEXT; ALTER TABLE eligibility_search_results ADD COLUMN IF NOT EXISTS reason_for_match TEXT; DO $$ BEGIN BEGIN ALTER TABLE eligibility_search_results ALTER COLUMN applicant_id TYPE UUID USING CASE WHEN applicant_id::text ~* '^[0-9a-fA-F-]{36}$' THEN applicant_id::text::uuid ELSE NULL END; EXCEPTION WHEN others THEN NULL; END; END $$; DO $$ BEGIN BEGIN ALTER TABLE eligibility_search_results ALTER COLUMN score TYPE NUMERIC USING score::numeric; EXCEPTION WHEN others THEN NULL; END; END $$; CREATE TABLE IF NOT EXISTS selected_opportunities (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   applicant_id UUID,   case_id UUID,   result_type TEXT,   result_name TEXT,   source_url TEXT,   apply_link TEXT,   selected_by_user TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); ALTER TABLE selected_opportunities ADD COLUMN IF NOT EXISTS case_id UUID; ALTER TABLE selected_opportunities ADD COLUMN IF NOT EXISTS selected_by_user TEXT; DO $$ BEGIN BEGIN ALTER TABLE selected_opportunities ALTER COLUMN applicant_id TYPE UUID USING CASE WHEN applicant_id::text ~* '^[0-9a-fA-F-]{36}$' THEN applicant_id::text::uuid ELSE NULL END; EXCEPTION WHEN others THEN NULL; END; END $$; CREATE TABLE IF NOT EXISTS opportunity_document_checklists (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   applicant_id UUID,   case_id UUID,   result_name TEXT,   required_docs JSONB,   available_docs JSONB,   missing_docs JSONB,   source_url TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); ALTER TABLE opportunity_document_checklists ADD COLUMN IF NOT EXISTS case_id UUID; ALTER TABLE opportunity_document_checklists ADD COLUMN IF NOT EXISTS source_url TEXT; DO $$ BEGIN BEGIN ALTER TABLE opportunity_document_checklists ALTER COLUMN applicant_id TYPE UUID USING CASE WHEN applicant_id::text ~* '^[0-9a-fA-F-]{36}$' THEN applicant_id::text::uuid ELSE NULL END; EXCEPTION WHEN others THEN NULL; END; END $$; CREATE TABLE IF NOT EXISTS reminders (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   applicant_id UUID,   case_id UUID,   reminder_type TEXT,   reminder_text TEXT,   due_at TIMESTAMP,   sent_status TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS audit_events (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   case_id UUID,   applicant_id UUID,   event_type TEXT,   event_summary TEXT,   source_url TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); CREATE TABLE IF NOT EXISTS human_handoffs (   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),   case_id UUID,   applicant_id UUID,   handoff_reason TEXT,   handoff_status TEXT,   assigned_to TEXT,   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ); ALTER TABLE application_packets ADD COLUMN IF NOT EXISTS applicant_id UUID; ALTER TABLE application_packets ADD COLUMN IF NOT EXISTS result_name TEXT; ALTER TABLE application_packets ADD COLUMN IF NOT EXISTS source_url TEXT; ALTER TABLE application_packets ADD COLUMN IF NOT EXISTS apply_link TEXT;",
+        "options": {}
+      },
+      "id": "51cf3af8-ffd8-4e56-9437-d3e107b42e01",
+      "name": "Create New Tables for Eligibility Finder",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1600,
+        304
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO applicants (   full_name, mobile_number, applicant_type, wants, state, district, age, gender, category, annual_family_income, disability_status, aadhaar_available, bank_account_available, eshram_registered, digilocker_available, education_level, current_class_or_course, institution_name, marks_percentage, occupation_type, employment_type, preferred_language, consent_given, income, course, marks ) VALUES (   '{{ ($json.full_name || '').replace(/'/g, \"''\") }}',   '{{ ($json.mobile_number || '').replace(/'/g, \"''\") }}',   '{{ ($json.applicant_type || '').replace(/'/g, \"''\") }}',   '{{ ($json.wants || '').replace(/'/g, \"''\") }}',   '{{ ($json.state || '').replace(/'/g, \"''\") }}',   '{{ ($json.district || '').replace(/'/g, \"''\") }}',   {{ $json.age || 'NULL' }},   '{{ ($json.gender || '').replace(/'/g, \"''\") }}',   '{{ ($json.category || '').replace(/'/g, \"''\") }}',   '{{ ($json.annual_family_income || '').replace(/'/g, \"''\") }}',   '{{ ($json.disability_status || '').replace(/'/g, \"''\") }}',   '{{ ($json.aadhaar_available || '').replace(/'/g, \"''\") }}',   '{{ ($json.bank_account_available || '').replace(/'/g, \"''\") }}',   '{{ ($json.eshram_registered || '').replace(/'/g, \"''\") }}',   '{{ ($json.digilocker_available || '').replace(/'/g, \"''\") }}',   '{{ ($json.education_level || '').replace(/'/g, \"''\") }}',   '{{ ($json.current_class_or_course || '').replace(/'/g, \"''\") }}',   '{{ ($json.institution_name || '').replace(/'/g, \"''\") }}',   '{{ ($json.marks_percentage || '').replace(/'/g, \"''\") }}',   '{{ ($json.occupation_type || '').replace(/'/g, \"''\") }}',   '{{ ($json.employment_type || '').replace(/'/g, \"''\") }}',   '{{ ($json.preferred_language || '').replace(/'/g, \"''\") }}',   '{{ ($json.consent_given || '').replace(/'/g, \"''\") }}',   {{ $json.income_numeric || 'NULL' }},   '{{ ($json.current_class_or_course || '').replace(/'/g, \"''\") }}',   {{ $json.marks_numeric || 'NULL' }} ) ON CONFLICT (mobile_number) DO UPDATE SET   full_name = EXCLUDED.full_name,   applicant_type = EXCLUDED.applicant_type,   wants = EXCLUDED.wants,   state = EXCLUDED.state,   district = EXCLUDED.district,   age = EXCLUDED.age,   gender = EXCLUDED.gender,   category = EXCLUDED.category,   annual_family_income = EXCLUDED.annual_family_income,   disability_status = EXCLUDED.disability_status,   aadhaar_available = EXCLUDED.aadhaar_available,   bank_account_available = EXCLUDED.bank_account_available,   eshram_registered = EXCLUDED.eshram_registered,   digilocker_available = EXCLUDED.digilocker_available,   education_level = EXCLUDED.education_level,   current_class_or_course = EXCLUDED.current_class_or_course,   institution_name = EXCLUDED.institution_name,   marks_percentage = EXCLUDED.marks_percentage,   occupation_type = EXCLUDED.occupation_type,   employment_type = EXCLUDED.employment_type,   preferred_language = EXCLUDED.preferred_language,   consent_given = EXCLUDED.consent_given,   income = EXCLUDED.income,   course = EXCLUDED.course,   marks = EXCLUDED.marks,   updated_at = CURRENT_TIMESTAMP RETURNING   id AS applicant_id,   full_name, mobile_number, applicant_type, wants, state, district, age, gender, category, annual_family_income, disability_status, aadhaar_available, bank_account_available, eshram_registered, digilocker_available, education_level, current_class_or_course, institution_name, marks_percentage, occupation_type, employment_type, preferred_language, consent_given;",
+        "options": {}
+      },
+      "id": "4ed694a2-5a70-4ce6-8e6f-369586e69ea1",
+      "name": "Save Applicant Profile",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        704,
+        624
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "id": "85d2073d-8918-4277-9757-7ac6bbc2cb63",
+      "name": "Check Applicant Consent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        704,
+        624
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "consent-1",
+              "leftValue": "={{ $json.consent_given }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "72664554-85c6-4c0c-a2b1-16aaf1eef07f",
+      "name": "Consent Required Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        928,
+        752
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "consent-msg",
+              "name": "response_message",
+              "value": "={{ (($json.preferred_language || 'English').toLowerCase().includes('hindi'))\n          ? 'सहेजे गए केस, रिमाइंडर और इतिहास के लिए कृपया सहमति दें. बिना सहमति के मैं प्रोफ़ाइल सेव नहीं करूँगा.'\n          : 'Please give consent if you want saved-case features, reminders, and profile history. Without consent, I will not save your profile.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "fb5f0a53-7b57-410a-b619-6b41bdd02fb4",
+      "name": "Create Universal Case Record",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1152,
+        624
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO cases (session_id, user_message, ai_intent, worker_id, applicant_id, state, district, occupation_type, aadhaar_available, eshram_registered, preferred_language) VALUES (   'universal:{{ ($json.mobile_number || '').replace(/'/g, \"''\") }}:{{ Date.now() }}',   '{{ ($json.wants || '').replace(/'/g, \"''\") }}',   'universal_discovery',   NULL,   '{{ $json.applicant_id }}'::uuid,   '{{ ($json.state || '').replace(/'/g, \"''\") }}',   '{{ ($json.district || '').replace(/'/g, \"''\") }}',   '{{ ($json.occupation_type || '').replace(/'/g, \"''\") }}',   '{{ ($json.aadhaar_available || '').replace(/'/g, \"''\") }}',   '{{ ($json.eshram_registered || '').replace(/'/g, \"''\") }}',   '{{ ($json.preferred_language || 'English').replace(/'/g, \"''\") }}' ) RETURNING id AS case_id, session_id, created_at;",
+        "options": {}
+      }
+    },
+    {
+      "id": "28725799-913c-402e-864c-601680dcd92e",
+      "name": "Prepare Applicant Search Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        624
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pasc-1",
+              "name": "applicant_id",
+              "value": "={{ $('Save Applicant Profile').item.json.applicant_id }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-2",
+              "name": "case_id",
+              "value": "={{ $json.case_id }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-3",
+              "name": "full_name",
+              "value": "={{ $('Save Applicant Profile').item.json.full_name }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-4",
+              "name": "mobile_number",
+              "value": "={{ $('Save Applicant Profile').item.json.mobile_number }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-5",
+              "name": "applicant_type",
+              "value": "={{ $('Save Applicant Profile').item.json.applicant_type }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-6",
+              "name": "wants",
+              "value": "={{ $('Save Applicant Profile').item.json.wants }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-7",
+              "name": "state",
+              "value": "={{ $('Save Applicant Profile').item.json.state }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-8",
+              "name": "district",
+              "value": "={{ $('Save Applicant Profile').item.json.district }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-9",
+              "name": "age",
+              "value": "={{ $('Save Applicant Profile').item.json.age || null }}",
+              "type": "number"
+            },
+            {
+              "id": "pasc-10",
+              "name": "gender",
+              "value": "={{ $('Save Applicant Profile').item.json.gender || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-11",
+              "name": "category",
+              "value": "={{ $('Save Applicant Profile').item.json.category || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-12",
+              "name": "annual_family_income",
+              "value": "={{ $('Save Applicant Profile').item.json.annual_family_income || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-13",
+              "name": "income_numeric",
+              "value": "={{ $('Normalize Applicant Profile').item.json.income_numeric || null }}",
+              "type": "number"
+            },
+            {
+              "id": "pasc-14",
+              "name": "disability_status",
+              "value": "={{ $('Save Applicant Profile').item.json.disability_status || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-15",
+              "name": "aadhaar_available",
+              "value": "={{ $('Save Applicant Profile').item.json.aadhaar_available || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-16",
+              "name": "bank_account_available",
+              "value": "={{ $('Save Applicant Profile').item.json.bank_account_available || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-17",
+              "name": "eshram_registered",
+              "value": "={{ $('Save Applicant Profile').item.json.eshram_registered || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-18",
+              "name": "digilocker_available",
+              "value": "={{ $('Save Applicant Profile').item.json.digilocker_available || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-19",
+              "name": "education_level",
+              "value": "={{ $('Save Applicant Profile').item.json.education_level || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-20",
+              "name": "current_class_or_course",
+              "value": "={{ $('Save Applicant Profile').item.json.current_class_or_course || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-21",
+              "name": "institution_name",
+              "value": "={{ $('Save Applicant Profile').item.json.institution_name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-22",
+              "name": "marks_percentage",
+              "value": "={{ $('Save Applicant Profile').item.json.marks_percentage || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-23",
+              "name": "occupation_type",
+              "value": "={{ $('Save Applicant Profile').item.json.occupation_type || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-24",
+              "name": "employment_type",
+              "value": "={{ $('Save Applicant Profile').item.json.employment_type || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-25",
+              "name": "preferred_language",
+              "value": "={{ $('Save Applicant Profile').item.json.preferred_language || 'English' }}",
+              "type": "string"
+            },
+            {
+              "id": "pasc-26",
+              "name": "consent_given",
+              "value": "={{ $('Save Applicant Profile').item.json.consent_given || 'No' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "0875aec1-d38d-4804-bd62-10226a0f21ce",
+      "name": "Universal Opportunity Selection Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        256,
+        944
+      ],
+      "webhookId": "5e80aa93-85c4-4e33-94aa-59af3faa6bb4",
+      "parameters": {
+        "formTitle": "Universal Opportunity Selection Form",
+        "formDescription": "Choose one of the saved official results using the same mobile number and either an option number or the exact result name.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Mobile Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Selection Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Option Number"
+                  },
+                  {
+                    "option": "Exact Result Name"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Selection Value",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "441dc1c5-605c-41ec-915c-70c1bc68d651",
+      "name": "Normalize Opportunity Selection",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        944
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "nos-1",
+              "name": "mobile_number",
+              "value": "={{ ($json['Mobile Number'] || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "nos-2",
+              "name": "selection_type",
+              "value": "={{ $json['Selection Type'] || 'Option Number' }}",
+              "type": "string"
+            },
+            {
+              "id": "nos-3",
+              "name": "selection_value",
+              "value": "={{ ($json['Selection Value'] || '').trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "98bf19cc-3cc4-4b50-a7f1-fc9026f39597",
+      "name": "Find Applicant for Selection",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        704,
+        944
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT a.*, c.id AS latest_case_id FROM applicants a LEFT JOIN LATERAL (   SELECT id   FROM cases   WHERE applicant_id = a.id   ORDER BY created_at DESC   LIMIT 1 ) c ON TRUE WHERE a.mobile_number = '{{ ($json.mobile_number || '').replace(/'/g, \"''\") }}' ORDER BY a.updated_at DESC NULLS LAST, a.created_at DESC NULLS LAST LIMIT 1",
+        "options": {}
+      }
+    },
+    {
+      "id": "f4728391-6aba-4333-ba2d-59390eb8be63",
+      "name": "Check Applicant Exists for Selection",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        928,
+        944
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "cafs-1",
+              "leftValue": "={{ $json.id || '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "3dc49490-3f8d-412e-bfa1-d8dc58472e7f",
+      "name": "No Applicant Found for Selection",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1152,
+        1072
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "naffs-1",
+              "name": "response_message",
+              "value": "No saved applicant profile was found for that mobile number. Run the Universal Eligibility Form first so I can store ranked official results.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "e63196e2-a1bc-4e7f-99fb-3b0b9c218f74",
+      "name": "Load Latest Opportunity Results",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1152,
+        944
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "alwaysOutputData": true,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM eligibility_search_results WHERE applicant_id = '{{ $json.id || '00000000-0000-0000-0000-000000000000' }}'::uuid   AND (CASE WHEN '{{ $json.latest_case_id || '' }}' != '' THEN case_id = '{{ $json.latest_case_id || '' }}'::uuid ELSE TRUE END) ORDER BY score DESC, created_at DESC LIMIT 5",
+        "options": {}
+      }
+    },
+    {
+      "id": "e9e021b4-c769-4f91-8be5-13361cd7fcd6",
+      "name": "Attach Selection Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1376,
+        944
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "asc-1",
+              "name": "selection_type",
+              "value": "={{ $('Normalize Opportunity Selection').item.json.selection_type }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-2",
+              "name": "selection_value",
+              "value": "={{ $('Normalize Opportunity Selection').item.json.selection_value }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-3",
+              "name": "mobile_number",
+              "value": "={{ $('Normalize Opportunity Selection').item.json.mobile_number }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-4",
+              "name": "applicant_id",
+              "value": "={{ $('Find Applicant for Selection').item.json.id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-5",
+              "name": "case_id",
+              "value": "={{ $('Find Applicant for Selection').item.json.latest_case_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-6",
+              "name": "full_name",
+              "value": "={{ $('Find Applicant for Selection').item.json.full_name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-7",
+              "name": "applicant_type",
+              "value": "={{ $('Find Applicant for Selection').item.json.applicant_type || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-8",
+              "name": "wants",
+              "value": "={{ $('Find Applicant for Selection').item.json.wants || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-9",
+              "name": "state",
+              "value": "={{ $('Find Applicant for Selection').item.json.state || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-10",
+              "name": "district",
+              "value": "={{ $('Find Applicant for Selection').item.json.district || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-11",
+              "name": "aadhaar_available",
+              "value": "={{ $('Find Applicant for Selection').item.json.aadhaar_available || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-12",
+              "name": "bank_account_available",
+              "value": "={{ $('Find Applicant for Selection').item.json.bank_account_available || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-13",
+              "name": "eshram_registered",
+              "value": "={{ $('Find Applicant for Selection').item.json.eshram_registered || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-14",
+              "name": "digilocker_available",
+              "value": "={{ $('Find Applicant for Selection').item.json.digilocker_available || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-15",
+              "name": "education_level",
+              "value": "={{ $('Find Applicant for Selection').item.json.education_level || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-16",
+              "name": "current_class_or_course",
+              "value": "={{ $('Find Applicant for Selection').item.json.current_class_or_course || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-17",
+              "name": "institution_name",
+              "value": "={{ $('Find Applicant for Selection').item.json.institution_name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-18",
+              "name": "marks_percentage",
+              "value": "={{ $('Find Applicant for Selection').item.json.marks_percentage || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "asc-19",
+              "name": "preferred_language",
+              "value": "={{ $('Find Applicant for Selection').item.json.preferred_language || 'English' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "d0e586f7-bc6b-4d40-b790-319c67c355cd",
+      "name": "Resolve Selected Opportunity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        944
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.all().map((item) => item.json);\nconst context = rows[0] || {};\nconst candidates = rows.filter((row) => row.result_name);\nconst selectionValue = String(context.selection_value || '').trim();\nconst normalized = selectionValue.toLowerCase();\n\nif (!candidates.length) {\n  return [{\n    json: {\n      ...context,\n      selection_found: false,\n      response_message: 'No stored opportunities were found for this applicant yet. Run the Universal Eligibility Form again before selecting an option.',\n    },\n  }];\n}\n\nlet selected;\nif (/^\\d+$/.test(selectionValue) || String(context.selection_type || '').toLowerCase().includes('option')) {\n  const index = Number(selectionValue) - 1;\n  selected = candidates[index];\n}\nif (!selected) {\n  selected = candidates.find((candidate) => String(candidate.result_name || '').toLowerCase() === normalized);\n}\nif (!selected && normalized) {\n  selected = candidates.find((candidate) => String(candidate.result_name || '').toLowerCase().includes(normalized));\n}\n\nif (!selected) {\n  return [{\n    json: {\n      ...context,\n      selection_found: false,\n      response_message: 'I could not match that selection. Use the exact result name or the option number from the last ranked list.',\n    },\n  }];\n}\n\nreturn [{\n  json: {\n    ...selected,\n    ...context,\n    selection_found: true,\n    selected_by_user: selectionValue,\n  },\n}];"
+      }
+    },
+    {
+      "id": "0cd9ab0c-982c-40fd-a125-7b16810b3e39",
+      "name": "Check Selection Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1824,
+        944
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "csf-1",
+              "leftValue": "={{ $json.selection_found ? 'Yes' : '' }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4b4ad571-c8a6-41eb-8d0c-68aa3eca92ee",
+      "name": "No Selected Opportunity Match",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2048,
+        1072
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "nsom-1",
+              "name": "response_message",
+              "value": "={{ $json.response_message || 'I could not match that selection. Please use the exact result name or the option number from the ranked list.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "4ce12b56-d29e-4c32-845f-227fb5a30129",
+      "name": "Save Universal Application Packet",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2944,
+        944
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH inserted AS (   INSERT INTO application_packets (case_id, applicant_id, result_name, source_url, apply_link, packet_json)   VALUES ('{{ $json.case_id }}'::uuid, '{{ $json.applicant_id }}'::uuid, '{{ ($json.result_name || '').replace(/'/g, \"''\") }}', '{{ ($json.source_url || '').replace(/'/g, \"''\") }}', '{{ ($json.apply_link || '').replace(/'/g, \"''\") }}', $_json_${{ JSON.stringify($json.packet_json || {}).replace(/'/g, \"''\") }}$_json_$::jsonb)   RETURNING id ), audited AS (   INSERT INTO audit_events (case_id, applicant_id, event_type, event_summary, source_url)   VALUES ('{{ $json.case_id }}'::uuid, '{{ $json.applicant_id }}'::uuid, 'application_packet_created', 'Created packet for {{ ($json.result_name || '').replace(/'/g, \"''\") }}', '{{ ($json.source_url || '').replace(/'/g, \"''\") }}')   RETURNING id ) SELECT   (SELECT id FROM inserted LIMIT 1) AS packet_id,   '{{ $json.case_id }}'::uuid AS case_id,   '{{ $json.applicant_id }}'::uuid AS applicant_id,   '{{ ($json.result_name || '').replace(/'/g, \"''\") }}'::text AS result_name,   '{{ ($json.source_name || '').replace(/'/g, \"''\") }}'::text AS source_name,   '{{ ($json.source_url || '').replace(/'/g, \"''\") }}'::text AS source_url,   '{{ ($json.apply_link || '').replace(/'/g, \"''\") }}'::text AS apply_link,   '{{ ($json.preferred_language || 'English').replace(/'/g, \"''\") }}'::text AS preferred_language,   $_json_${{ JSON.stringify($json.packet_json || {}).replace(/'/g, \"''\") }}$_json_$::jsonb AS packet_json;",
+        "options": {}
+      }
+    },
+    {
+      "id": "2ff40fed-3907-43bc-8a73-12d940c938bc",
+      "name": "Create Reminder From Selection",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3168,
+        944
+      ],
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst packet = typeof input.packet_json === 'string' ? JSON.parse(input.packet_json || '{}') : (input.packet_json || {});\nconst missingDocs = Array.isArray(packet.missing_documents) ? packet.missing_documents : [];\nconst reminderType = missingDocs.length ? 'upload missing docs reminder' : 'revisit selected opportunity';\nconst reminderText = missingDocs.length\n  ? 'Collect or confirm these items for ' + input.result_name + ': ' + missingDocs.join(', ')\n  : 'Revisit ' + input.result_name + ' on the official source page and continue the next step.';\nconst dueAt = new Date(Date.now() + (missingDocs.length ? 3 : 7) * 24 * 60 * 60 * 1000).toISOString();\n\nreturn [{\n  json: {\n    ...input,\n    reminder_type: reminderType,\n    reminder_text: reminderText,\n    due_at: dueAt,\n    sent_status: 'pending',\n    missing_documents: missingDocs,\n  },\n}];"
+      }
+    },
+    {
+      "id": "abf4ed18-e6f3-489f-ba91-a51466f7322b",
+      "name": "Save Reminder From Selection",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3392,
+        944
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH inserted AS (   INSERT INTO reminders (applicant_id, case_id, reminder_type, reminder_text, due_at, sent_status)   VALUES ('{{ $json.applicant_id }}'::uuid, '{{ $json.case_id }}'::uuid, '{{ ($json.reminder_type || '').replace(/'/g, \"''\") }}', '{{ ($json.reminder_text || '').replace(/'/g, \"''\") }}', '{{ $json.due_at }}'::timestamp, '{{ ($json.sent_status || 'pending').replace(/'/g, \"''\") }}')   RETURNING id, reminder_type, reminder_text, due_at, sent_status ), audited AS (   INSERT INTO audit_events (case_id, applicant_id, event_type, event_summary, source_url)   VALUES ('{{ $json.case_id }}'::uuid, '{{ $json.applicant_id }}'::uuid, 'reminder_created', 'Saved reminder for {{ ($json.result_name || '').replace(/'/g, \"''\") }}', '{{ ($json.source_url || '').replace(/'/g, \"''\") }}')   RETURNING id ) SELECT inserted.*,   '{{ ($json.result_name || '').replace(/'/g, \"''\") }}'::text AS result_name,   '{{ ($json.source_name || '').replace(/'/g, \"''\") }}'::text AS source_name,   '{{ ($json.source_url || '').replace(/'/g, \"''\") }}'::text AS source_url,   '{{ ($json.apply_link || '').replace(/'/g, \"''\") }}'::text AS apply_link,   '{{ ($json.preferred_language || 'English').replace(/'/g, \"''\") }}'::text AS preferred_language,   $_json_${{ JSON.stringify($json.missing_documents || []).replace(/'/g, \"''\") }}$_json_$::jsonb AS missing_documents,   $_json_${{ JSON.stringify((typeof $json.packet_json === 'string' ? JSON.parse($json.packet_json || '{}') : ($json.packet_json || {}))).replace(/'/g, \"''\") }}$_json_$::jsonb AS packet_json FROM inserted;",
+        "options": {}
+      }
+    },
+    {
+      "id": "c6fce9d3-5b5b-49f9-a0fe-5133a34ee100",
+      "name": "Format Selected Opportunity Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3616,
+        944
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fsor-1",
+              "name": "response_message",
+              "value": "={{ (() => {\n          const lang = ($json.preferred_language || 'English').toLowerCase();\n          const packet = typeof $json.packet_json === 'string' ? JSON.parse($json.packet_json || '{}') : ($json.packet_json || {});\n          const missing = Array.isArray(packet.missing_documents) ? packet.missing_documents : [];\n          if (lang.includes('hindi')) {\n            return 'चयन सहेज लिया गया: ' + $json.result_name +\n              '\\nस्रोत: ' + $json.source_name + ' - ' + $json.source_url +\n              '\\nक्यों उपयुक्त: ' + (packet.reason_it_matches || packet.reason_it_matches || $json.result_name) +\n              '\\nकमी वाले दस्तावेज़: ' + (missing.join(', ') || 'कोई स्पष्ट कमी नहीं') +\n              '\\nरिमाइंडर: ' + $json.reminder_text +\n              '\\nअगला कदम: ' + $json.apply_link;\n          }\n          return 'Selection saved: ' + $json.result_name +\n            '\\nSource: ' + $json.source_name + ' - ' + $json.source_url +\n            '\\nWhy it matches: ' + (packet.reason_it_matches || packet.reason_it_matches || 'See the packet summary.') +\n            '\\nMissing documents: ' + (missing.join(', ') || 'No explicit missing item from the source-backed checklist') +\n            '\\nReminder saved: ' + $json.reminder_text +\n            '\\nNext step: ' + $json.apply_link;\n        })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "dbb927f7-50cf-4373-80bf-8b4776531a67",
+      "name": "Save Follow Up Reminder",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3296,
+        1136
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH inserted AS (   INSERT INTO reminders (applicant_id, case_id, reminder_type, reminder_text, due_at, sent_status)   VALUES (NULLIF('{{ $json.applicant_id || '' }}', '')::uuid, '{{ $json.case_id }}'::uuid, '{{ ($json.reminder_type || '').replace(/'/g, \"''\") }}', '{{ ($json.reminder_text || '').replace(/'/g, \"''\") }}', '{{ $json.due_at }}'::timestamp, '{{ ($json.sent_status || 'pending').replace(/'/g, \"''\") }}')   RETURNING id, reminder_type, reminder_text, due_at, sent_status ), audited AS (   INSERT INTO audit_events (case_id, applicant_id, event_type, event_summary, source_url)   VALUES ('{{ $json.case_id }}'::uuid, NULLIF('{{ $json.applicant_id || '' }}', '')::uuid, 'follow_up_reminder_created', 'Created follow-up reminder for chat case.', NULL)   RETURNING id ) SELECT * FROM inserted;",
+        "options": {}
+      }
+    },
+    {
+      "id": "548f086c-889a-4574-aec9-863aeb8d95c8",
+      "name": "Format Follow Up Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        1136
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ffur-1",
+              "name": "response",
+              "value": "={{ 'A follow-up reminder was saved for this case. No outbound message was sent automatically in this version. Due: ' + $json.due_at }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "7938a15d-b50a-4e93-8aca-547ce82d90bf",
+      "name": "Save Human Handoff",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        3296,
+        1424
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "66AGdW914IgA4O0m",
+          "name": "Postgres account"
+        }
+      },
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH inserted AS (   INSERT INTO human_handoffs (case_id, applicant_id, handoff_reason, handoff_status, assigned_to)   VALUES ('{{ $json.case_id }}'::uuid, NULLIF('{{ $json.applicant_id || '' }}', '')::uuid, '{{ ($json.handoff_reason || '').replace(/'/g, \"''\") }}', '{{ ($json.handoff_status || 'pending').replace(/'/g, \"''\") }}', '{{ ($json.assigned_to || 'unassigned').replace(/'/g, \"''\") }}')   RETURNING id, case_id, applicant_id, handoff_reason, handoff_status, assigned_to ), audited AS (   INSERT INTO audit_events (case_id, applicant_id, event_type, event_summary, source_url)   SELECT case_id, applicant_id, 'human_handoff_created', handoff_reason, NULL FROM inserted   RETURNING id ) SELECT * FROM inserted;",
+        "options": {}
+      }
+    },
+    {
+      "id": "e3c0ed42-fdb1-4d6e-997c-4d2734d74277",
+      "name": "Format Human Handoff Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        1424
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fhhr-1",
+              "name": "response",
+              "value": "={{ 'This case has been flagged for human review / admin review. Status: ' + $json.handoff_status + '. A human response is not automated in this demo.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "JSON Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Main AI Orchestrator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Main AI Orchestrator",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Worker Chat Interface",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker Chat Interface": {
+      "main": [
+        [
+          {
+            "node": "Main AI Orchestrator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Main AI Orchestrator": {
+      "main": [
+        [
+          {
+            "node": "Prepare Case Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Case Data": {
+      "main": [
+        [
+          {
+            "node": "Check if Worker Data Available",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Case Record": {
+      "main": [
+        [
+          {
+            "node": "Normalize Case Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "JSON Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Main AI Orchestrator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Worker Form Submission": {
+      "main": [
+        [
+          {
+            "node": "Prepare Worker Profile from Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Worker Profile from Form": {
+      "main": [
+        [
+          {
+            "node": "Upsert Worker Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Worker Profile": {
+      "main": [
+        [
+          {
+            "node": "Extract Worker ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Workers Table": {
+      "main": [
+        [
+          {
+            "node": "Create Schemes Tables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Schemes Tables": {
+      "main": [
+        [
+          {
+            "node": "Seed Sample Schemes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Intent": {
+      "main": [
+        [
+          {
+            "node": "Query Matching Schemes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Query Matching Schemes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Top Matched Scheme",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Checklist for Packet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Scheme for Packet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Case Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Escalate Grievance [PLACEHOLDER - Future Work]",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Upload Docs [PLACEHOLDER - Future Work]",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Follow Up [PLACEHOLDER - Future Work]",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Admin Review [PLACEHOLDER - Future Work]",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Matching Schemes": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Matched Schemes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Scheme Match Results": {
+      "main": [
+        [
+          {
+            "node": "Save Scheme Matches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Worker ID": {
+      "main": [
+        [
+          {
+            "node": "Prepare Case Data From Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Case Data From Form": {
+      "main": [
+        [
+          {
+            "node": "Create Case Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Case Data": {
+      "main": [
+        [
+          {
+            "node": "Route by Intent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Top Matched Scheme": {
+      "main": [
+        [
+          {
+            "node": "Check Scheme Exists for Checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Document Checklist": {
+      "main": [
+        [
+          {
+            "node": "Save Document Checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Scheme for Packet": {
+      "main": [
+        [
+          {
+            "node": "Check Scheme Exists for Packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Checklist for Packet": {
+      "main": [
+        [
+          {
+            "node": "Prepare Checklist Data or Fallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Packet Data": {
+      "main": [
+        [
+          {
+            "node": "Build Application Packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Application Packet": {
+      "main": [
+        [
+          {
+            "node": "Save Application Packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Sample Schemes": {
+      "main": [
+        [
+          {
+            "node": "Create Document Checklists Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Document Checklists Table": {
+      "main": [
+        [
+          {
+            "node": "Create Application Packets Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Scheme Matches": {
+      "main": [
+        [
+          {
+            "node": "Format Scheme Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Document Checklist": {
+      "main": [
+        [
+          {
+            "node": "Format Checklist Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Application Packet": {
+      "main": [
+        [
+          {
+            "node": "Format Packet Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Case Status": {
+      "main": [
+        [
+          {
+            "node": "Format Status Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Matched Schemes": {
+      "main": [
+        [
+          {
+            "node": "Format Scheme Match Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Worker Data Available": {
+      "main": [
+        [
+          {
+            "node": "Prepare Worker Profile from Chat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Case Data with Worker ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Worker Profile from Chat": {
+      "main": [
+        [
+          {
+            "node": "Upsert Worker Profile from Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Worker Profile from Chat": {
+      "main": [
+        [
+          {
+            "node": "Extract Worker ID from Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Worker ID from Chat": {
+      "main": [
+        [
+          {
+            "node": "Prepare Case Data with Worker ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Case Data with Worker ID": {
+      "main": [
+        [
+          {
+            "node": "Create Case Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Checklist Data or Fallback": {
+      "main": [
+        [
+          {
+            "node": "Merge Packet Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Initialize Database (Run Once)": {
+      "main": [
+        [
+          {
+            "node": "Create Workers Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Scheme Exists for Checklist": {
+      "main": [
+        [
+          {
+            "node": "Build Document Checklist",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Scheme Found - Checklist Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Scheme Exists for Packet": {
+      "main": [
+        [
+          {
+            "node": "Merge Packet Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Scheme Found - Packet Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Universal Eligibility Form": {
+      "main": [
+        [
+          {
+            "node": "Normalize Applicant Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Applicant Profile": {
+      "main": [
+        [
+          {
+            "node": "Check Applicant Consent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Search Type": {
+      "main": [
+        [
+          {
+            "node": "Search Scholarships",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search Schemes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Scholarships": {
+      "main": [
+        [
+          {
+            "node": "Extract Scholarship Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Schemes": {
+      "main": [
+        [
+          {
+            "node": "Extract Scheme Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Scholarship Results": {
+      "main": [
+        [
+          {
+            "node": "Merge Search Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Scheme Results": {
+      "main": [
+        [
+          {
+            "node": "Merge Search Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Search Results": {
+      "main": [
+        [
+          {
+            "node": "Score and Rank Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score and Rank Results": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Top 5 Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Top 5 Results": {
+      "main": [
+        [
+          {
+            "node": "Save Search Results to DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Search Results to DB": {
+      "main": [
+        [
+          {
+            "node": "Format User Choice Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format User Choice Prompt": {
+      "main": []
+    },
+    "Save Selected Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Generate Document Checklist for Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Document Checklist for Selection": {
+      "main": [
+        [
+          {
+            "node": "Save Opportunity Checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Opportunity Checklist": {
+      "main": [
+        [
+          {
+            "node": "Generate Application Packet for Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Application Packets Table": {
+      "main": [
+        [
+          {
+            "node": "Create New Tables for Eligibility Finder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Applicant Profile": {
+      "main": [
+        [
+          {
+            "node": "Create Universal Case Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Applicant Consent": {
+      "main": [
+        [
+          {
+            "node": "Save Applicant Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consent Required Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Universal Case Record": {
+      "main": [
+        [
+          {
+            "node": "Prepare Applicant Search Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Applicant Search Context": {
+      "main": [
+        [
+          {
+            "node": "Route by Search Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Universal Opportunity Selection Form": {
+      "main": [
+        [
+          {
+            "node": "Normalize Opportunity Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Opportunity Selection": {
+      "main": [
+        [
+          {
+            "node": "Find Applicant for Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Applicant for Selection": {
+      "main": [
+        [
+          {
+            "node": "Check Applicant Exists for Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Applicant Exists for Selection": {
+      "main": [
+        [
+          {
+            "node": "Load Latest Opportunity Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Applicant Found for Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Latest Opportunity Results": {
+      "main": [
+        [
+          {
+            "node": "Attach Selection Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach Selection Context": {
+      "main": [
+        [
+          {
+            "node": "Resolve Selected Opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Selected Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Check Selection Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Selection Found": {
+      "main": [
+        [
+          {
+            "node": "Save Selected Opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Selected Opportunity Match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Application Packet for Selection": {
+      "main": [
+        [
+          {
+            "node": "Save Universal Application Packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Universal Application Packet": {
+      "main": [
+        [
+          {
+            "node": "Create Reminder From Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Reminder From Selection": {
+      "main": [
+        [
+          {
+            "node": "Save Reminder From Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Reminder From Selection": {
+      "main": [
+        [
+          {
+            "node": "Format Selected Opportunity Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Follow Up [PLACEHOLDER - Future Work]": {
+      "main": [
+        [
+          {
+            "node": "Save Follow Up Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Follow Up Reminder": {
+      "main": [
+        [
+          {
+            "node": "Format Follow Up Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Admin Review [PLACEHOLDER - Future Work]": {
+      "main": [
+        [
+          {
+            "node": "Save Human Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Escalate Grievance [PLACEHOLDER - Future Work]": {
+      "main": [
+        [
+          {
+            "node": "Save Human Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Human Handoff": {
+      "main": [
+        [
+          {
+            "node": "Format Human Handoff Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Upload Docs [PLACEHOLDER - Future Work]": {
+      "main": []
+    },
+    "Consent Required Response": {
+      "main": []
+    },
+    "No Applicant Found for Selection": {
+      "main": []
+    },
+    "No Selected Opportunity Match": {
+      "main": []
+    },
+    "Format Selected Opportunity Response": {
+      "main": []
+    },
+    "Format Follow Up Response": {
+      "main": []
+    },
+    "Format Human Handoff Response": {
+      "main": []
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "11fbbeb5-881a-468e-8fff-c4f23c799bb7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dfd7b0df0faa63a1ade04d31d3ea6df749bb9607a67fa9b19e80202029550cb2"
+  },
+  "id": "aaKOxHNobH4qNVwg",
+  "tags": []
+}
