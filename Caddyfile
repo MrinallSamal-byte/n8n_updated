@@ -1,0 +1,13 @@
+{
+	email {$LETSENCRYPT_EMAIL}
+}
+
+{$APP_HOST} {
+	encode gzip zstd
+	reverse_proxy website:8080
+}
+
+{$N8N_HOST} {
+	encode gzip zstd
+	reverse_proxy n8n:5678
+}
