@@ -10,7 +10,6 @@ ENV REQUEST_TIMEOUT_MS=90000
 
 COPY --chown=node:node server.js ./server.js
 COPY --chown=node:node public ./public
-COPY --chown=node:node "ShramSaathi AI Caseworker for Unorganised Workers in India.json" "./ShramSaathi AI Caseworker for Unorganised Workers in India.json"
 
 USER node
 
