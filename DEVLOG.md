@@ -14,3 +14,4 @@
 - 2026-06-05: Tidied up my notes for this repo and parked a few ideas for later.
 - 2026-06-29: Small progress note: narrowed the next change down to a single file.
 - 2026-12-31: took a final look at the examples and left them as is.
+- 2026-04-30: Took a moment to plan the next small improvement instead of rushing in.
