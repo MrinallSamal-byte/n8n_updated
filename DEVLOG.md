@@ -4,3 +4,4 @@
 - 2026-04-28: Short tidy-up of my personal notes for this repo.
 - 2026-05-05: Glanced over the configuration files and wrote down what each one does.
 - 2026-05-06: Read up on a small issue I hit earlier and noted the likely fix path.
+- 2026-05-08: Left a reminder to expand the examples section when there is a quiet moment.
