@@ -15,3 +15,4 @@
 - 2026-06-29: Small progress note: narrowed the next change down to a single file.
 - 2026-12-31: took a final look at the examples and left them as is.
 - 2026-04-30: Took a moment to plan the next small improvement instead of rushing in.
+- 2026-05-08: Added a reminder to look at naming consistency in a future pass.
