@@ -7,3 +7,4 @@
 - 2026-05-08: Left a reminder to expand the examples section when there is a quiet moment.
 - 2026-05-09: Re-read the README to refresh context; the setup flow still makes sense.
 - 2026-05-13: Wrote down one open question about configuration defaults.
+- 2026-05-18: Checked recent issues and bookmarked the ones that look quick to handle.
