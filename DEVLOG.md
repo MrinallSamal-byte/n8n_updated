@@ -11,3 +11,4 @@
 - 2026-05-20: Checked that the instructions still line up with the current files.
 - 2026-05-22: Looked over the recent diff and wrote down one small thing to double-check.
 - 2026-05-26: Short session today: reviewed pending tweaks and kept the scope small.
+- 2026-06-05: Tidied up my notes for this repo and parked a few ideas for later.
