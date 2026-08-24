@@ -18,3 +18,4 @@
 - 2026-05-08: Added a reminder to look at naming consistency in a future pass.
 - 2026-06-29: Checked the build steps locally; everything behaved as expected.
 - 2026-08-22: Brief check-in: re-ran the usual commands and jotted down the result.
+- 2026-08-24: Quick planning pass: broke the next bit of work into smaller steps.
