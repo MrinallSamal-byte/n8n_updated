@@ -20,3 +20,4 @@
 - 2026-08-22: Brief check-in: re-ran the usual commands and jotted down the result.
 - 2026-08-24: Quick planning pass: broke the next bit of work into smaller steps.
 - 2026-08-27: Brief session: organised notes and noted what to pick up next.
+- 2026-08-31: Looked through the recent changes once more before moving on.
