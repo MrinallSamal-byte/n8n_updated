@@ -21,3 +21,4 @@
 - 2026-08-24: Quick planning pass: broke the next bit of work into smaller steps.
 - 2026-08-27: Brief session: organised notes and noted what to pick up next.
 - 2026-08-31: Looked through the recent changes once more before moving on.
+- 2026-09-17: Noted that the examples could use one more short walkthrough.
