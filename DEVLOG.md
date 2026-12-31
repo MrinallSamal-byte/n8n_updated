@@ -13,3 +13,4 @@
 - 2026-05-26: Short session today: reviewed pending tweaks and kept the scope small.
 - 2026-06-05: Tidied up my notes for this repo and parked a few ideas for later.
 - 2026-06-29: Small progress note: narrowed the next change down to a single file.
+- 2026-12-31: took a final look at the examples and left them as is.
